@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memorial de Cálculo (Alternativa 4 Quadrantes) — Grupo 8 (PFC2) | Eletrônica de Potência UFRN</title>
+  <style>
+    :root {
+      --primary: #0f3d68;
+      --primary-light: #1d5a96;
+      --accent: #b45309;
+      --accent-soft: #fffbeb;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --info: #1d4ed8;
+      --info-soft: #eff6ff;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --eq-bg: #f8fafc;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 64px;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.66;
+      font-size: 15.5px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      box-shadow: 0 8px 26px rgba(15, 23, 42, 0.05);
+      padding: 44px 50px;
+    }
+
+    .inst-header {
+      text-align: center;
+      border-bottom: 3px double var(--primary);
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+    }
+    .inst-header .uni {
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+    }
+    .inst-header .dept {
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .inst-header h1 {
+      font-size: 1.52rem;
+      color: #0f172a;
+      margin: 14px 0 6px;
+    }
+    .inst-header .sub {
+      font-size: 0.99rem;
+      color: var(--primary-light);
+      font-weight: 600;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px 24px;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 26px;
+      font-size: 0.92rem;
+    }
+    .meta-grid div strong { color: var(--primary); }
+    .editable-line {
+      border-bottom: 1px dashed #64748b;
+      display: inline-block;
+      min-width: 205px;
+      padding: 0 4px;
+      color: #334155;
+    }
+
+    .toc {
+      background: var(--info-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      padding: 15px 22px;
+      margin-bottom: 30px;
+    }
+    .toc h3 {
+      margin: 0 0 8px;
+      font-size: 0.98rem;
+      color: var(--primary);
+    }
+    .toc ol {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 24px;
+      font-size: 0.91rem;
+    }
+    .toc a {
+      color: var(--primary-light);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .toc a:hover { text-decoration: underline; }
+
+    h2 {
+      margin-top: 38px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary);
+      color: var(--primary);
+      font-size: 1.26rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h2 .sec-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    h3 {
+      margin-top: 24px;
+      margin-bottom: 10px;
+      color: #0f172a;
+      font-size: 1.08rem;
+    }
+    p { margin: 0 0 12px; text-align: justify; }
+    ul, ol { margin: 0 0 14px; padding-left: 24px; }
+    li { margin-bottom: 5px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 20px;
+      font-size: 0.91rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    tr.highlight-row td { background: #ecfdf5; font-weight: 600; }
+
+    .callout {
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 16px 0;
+      border-left: 4px solid;
+      font-size: 0.94rem;
+    }
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 5px;
+      display: block;
+      font-size: 0.98rem;
+    }
+    .callout.note { background: var(--info-soft); border-color: var(--info); }
+    .callout.note .callout-title { color: var(--info); }
+    .callout.warn { background: var(--accent-soft); border-color: var(--accent); }
+    .callout.warn .callout-title { color: var(--accent); }
+    .callout.ok { background: var(--success-soft); border-color: var(--success); }
+    .callout.ok .callout-title { color: var(--success); }
+
+    .math, .eq-box {
+      font-family: "Times New Roman", Georgia, serif;
+      letter-spacing: 0.015em;
+    }
+    .math { font-size: 1.06em; }
+    .math i, .eq-box i {
+      font-style: italic;
+      padding-right: 0.05em;
+    }
+    .math sub, .eq-box sub, .math sup, .eq-box sup {
+      font-size: 0.72em;
+      padding-left: 0.03em;
+      padding-right: 0.07em;
+    }
+    .math strong, .eq-box strong {
+      letter-spacing: 0.02em;
+    }
+    .eq-box {
+      background: var(--eq-bg);
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--primary-light);
+      border-radius: 6px;
+      padding: 11px 16px;
+      margin: 12px 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 1.07rem;
+      overflow-x: auto;
+    }
+    .eq-box.result {
+      background: #f0fdf4;
+      border-color: #86efac;
+      border-left: 4px solid var(--success);
+    }
+    .eq-content {
+      flex: 1;
+      text-align: center;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 6px 14px;
+    }
+    .eq-num {
+      font-family: "Segoe UI", sans-serif;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      vertical-align: middle;
+      text-align: center;
+      margin: 0 3px;
+      font-size: 0.92em;
+      line-height: 1.15;
+    }
+    .frac > .num {
+      border-bottom: 1.3px solid currentColor;
+      padding: 0 4px 2px;
+    }
+    .frac > .den {
+      padding: 2px 4px 0;
+    }
+    .hat {
+      position: relative;
+      display: inline-block;
+    }
+    .hat::after {
+      content: "^";
+      position: absolute;
+      top: -0.42em;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 0.78em;
+      font-style: normal;
+    }
+    .bar { text-decoration: overline; }
+    code.param {
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.9em;
+      font-weight: 600;
+    }
+
+    .step-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 14px 0 18px;
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+    .step-header {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1rem;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .step-num {
+      background: var(--primary-light);
+      color: #fff;
+      font-size: 0.76rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .fig-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin: 16px 0;
+      background: #fff;
+      text-align: center;
+    }
+    .fig-caption {
+      margin-top: 8px;
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 12px 0;
+    }
+    .img-slot {
+      border: 1.5px dashed #94a3b8;
+      border-radius: 6px;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f8fafc;
+      color: #64748b;
+      font-size: 0.9rem;
+      padding: 16px;
+    }
+    .img-slot.tall { min-height: 270px; }
+
+    .badge-right {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.85em;
+    }
+
+    @media (max-width: 760px) {
+      .container { padding: 24px 18px; }
+      .meta-grid, .toc ol, .two-col { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { background: #fff; padding: 0; font-size: 13.5px; }
+      .container { box-shadow: none; border: none; padding: 0; max-width: 100%; }
+      .toc { display: none; }
+      .step-card, .eq-box, .fig-box, .callout, table { page-break-inside: avoid; }
+      h2 { page-break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- CABEÇALHO -->
+    <header class="inst-header">
+      <div class="uni">Universidade Federal do Rio Grande do Norte &ndash; UFRN</div>
+      <div class="dept">Centro de Tecnologia (CT) &bull; Departamento de Engenharia Elétrica (DEE)</div>
+      <h1>Memorial de Cálculo Complementar &mdash; Retificador PFC2 em 4 Quadrantes</h1>
+      <div class="sub">3ª Atividade Extra &bull; Grupo 8 (Estudo Comparativo para Atendimento Pleno de THD<sub>i</sub> &lt; 0,20%) &bull; Controle PI-CP + PI-CPO</div>
+    </header>
+
+    <section class="meta-grid">
+      <div><strong>Disciplina:</strong> Eletrônica de Potência</div>
+      <div><strong>Professor:</strong> Prof. Dr. Ricardo Lúcio de Araújo Ribeiro</div>
+      <div><strong>Aluno 1:</strong> <span class="editable-line" contenteditable="true">&nbsp;</span> <strong>Mat.:</strong> <span class="editable-line" style="min-width:90px" contenteditable="true">&nbsp;</span></div>
+      <div><strong>Aluno 2:</strong> <span class="editable-line" contenteditable="true">&nbsp;</span> <strong>Mat.:</strong> <span class="editable-line" style="min-width:90px" contenteditable="true">&nbsp;</span></div>
+      <div><strong>Aluno 3:</strong> <span class="editable-line" contenteditable="true">&nbsp;</span> <strong>Mat.:</strong> <span class="editable-line" style="min-width:90px" contenteditable="true">&nbsp;</span></div>
+      <div><strong>Aluno 4:</strong> <span class="editable-line" contenteditable="true">&nbsp;</span> <strong>Mat.:</strong> <span class="editable-line" style="min-width:90px" contenteditable="true">&nbsp;</span></div>
+    </section>
+
+    <nav class="toc">
+      <h3>Sumário do Memorial (Topologia 4 Quadrantes)</h3>
+      <ol>
+        <li><a href="#sec1">Motivação e Topologia em Ponte Completa (4 Quadrantes)</a></li>
+        <li><a href="#sec2">Dimensionamento de Potência: Indutor e Capacitor CC</a></li>
+        <li><a href="#sec3">Estrutura de Controle em Cascata e Ganhos dos PIs</a></li>
+        <li><a href="#sec4">Resultados Consolidados no PSIM e Verificação das Metas</a></li>
+      </ol>
+    </nav>
+
+    <div class="callout note">
+      <span class="callout-title">Escopo deste Memorial Complementar</span>
+      Este documento apresenta o equacionamento analítico e a validação em simulação no PSIM da alternativa em <strong>4 quadrantes (ponte completa de IGBTs, Cap. IX, Slide 30)</strong> aplicada às especificações do <strong>Retificador PFC2</strong> (110 V<sub>rms</sub> / 60 Hz, 350 V<sub>CC</sub>, 1700 W, 20 kHz, PI-CP na tensão + PI-CPO na corrente). Demonstra-se matematicamente por que a ponte completa, associada ao redimensionamento capacitivo e à sintonia fina da malha de tensão, permite atender simultaneamente a <strong>FP &gt; 0,98</strong>, <strong>THD<sub>i</sub> &lt; 0,20%</strong> e <strong>ondulação de V<sub>o</sub> &lt; 5%</strong>.
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO 1 -->
+    <!-- ===================================================================== -->
+    <h2 id="sec1"><span class="sec-badge">SEÇÃO 1</span> Topologia em Ponte Completa (4 Quadrantes) e Modulação</h2>
+
+    <p>
+      Na topologia atribuída originalmente ao Grupo 8 (2 quadrantes), a tensão positiva máxima aplicável sobre o indutor durante a subida da corrente é limitada por <span class="math">|<i>v<sub>s</sub></i>(<i>t</i>)|</span>, provocando distorção de cruzamento por zero quando <span class="math">&omega;<sub><i>s</i></sub><i>L<sub>d</sub></i><span class="hat"><i>I</i></span><sub><i>L</i></sub> &gt; <span class="hat"><i>V</i></span><sub><i>s</i></sub></span>. Substituindo a ponte retificadora a diodos e o estágio Boost por um <strong>retificador ativo em ponte completa de 4 IGBTs</strong> (<strong>Cap. IX, Slide 30</strong>), o conversor passa a operar nos quatro quadrantes, sintetizando nos terminais CA da ponte uma tensão chaveada <span class="math"><i>v<sub>ab</sub></i>(<i>t</i>) &isin; {+<i>V<sub>d</sub></i>, &minus;<i>V<sub>d</sub></i>}</span> sob modulação PWM bipolar complementar (<span class="math"><i>q<sub>b</sub></i> = <span class="bar"><i>q</i></span><sub><i>a</i></sub></span>).
+    </p>
+
+    <div class="fig-box">
+      <svg viewBox="0 0 840 265" width="100%" style="max-width:780px">
+        <defs>
+          <marker id="arr4" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f3d68"/>
+          </marker>
+          <marker id="arrRed4" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+          </marker>
+        </defs>
+        <!-- Fonte CA -->
+        <circle cx="65" cy="145" r="24" fill="#eff6ff" stroke="#0f3d68" stroke-width="2"/>
+        <path d="M 51 145 Q 58 131, 65 145 T 79 145" fill="none" stroke="#0f3d68" stroke-width="2"/>
+        <text x="10" y="150" font-family="Times New Roman, serif" font-size="16" fill="#0f3d68"><tspan font-style="italic">v</tspan><tspan dy="3" font-size="11" font-style="italic">s</tspan><tspan dy="-3">(t)</tspan></text>
+        <line x1="65" y1="121" x2="65" y2="95" stroke="#1e293b" stroke-width="2"/>
+        <line x1="65" y1="95" x2="120" y2="95" stroke="#1e293b" stroke-width="2"/>
+        <line x1="78" y1="86" x2="114" y2="86" stroke="#b45309" stroke-width="2" marker-end="url(#arrRed4)"/>
+        <text x="84" y="79" font-family="Times New Roman, serif" font-size="15" fill="#b45309"><tspan font-style="italic">i</tspan><tspan dy="3" font-size="11" font-style="italic">s</tspan><tspan dy="-3">(t)</tspan></text>
+
+        <!-- rL + Ld -->
+        <polyline points="120,95 130,95 135,87 143,103 151,87 159,103 167,87 172,95 185,95" fill="none" stroke="#0f3d68" stroke-width="2"/>
+        <text x="142" y="80" font-family="Times New Roman, serif" font-size="14" fill="#0f3d68"><tspan font-style="italic">r</tspan><tspan dy="3" font-size="10" font-style="italic">L</tspan></text>
+        <path d="M 185 95 C 190 80, 202 80, 207 95 C 212 80, 224 80, 229 95 C 234 80, 246 80, 251 95 C 256 80, 268 80, 273 95" fill="none" stroke="#0f3d68" stroke-width="2"/>
+        <text x="220" y="77" font-family="Times New Roman, serif" font-size="15" fill="#0f3d68"><tspan font-style="italic">L</tspan><tspan dy="3" font-size="11" font-style="italic">d</tspan></text>
+        <line x1="273" y1="95" x2="365" y2="95" stroke="#1e293b" stroke-width="2"/>
+        <circle cx="365" cy="95" r="3.5" fill="#1e293b"/>
+
+        <!-- Fio de retorno (terra) para braco B -->
+        <line x1="65" y1="169" x2="65" y2="235" stroke="#1e293b" stroke-width="2"/>
+        <line x1="65" y1="235" x2="495" y2="235" stroke="#1e293b" stroke-width="2"/>
+        <line x1="495" y1="235" x2="495" y2="165" stroke="#1e293b" stroke-width="2"/>
+        <circle cx="495" cy="165" r="3.5" fill="#1e293b"/>
+
+        <!-- Barramento DC topo e fundo -->
+        <line x1="365" y1="30" x2="730" y2="30" stroke="#1e293b" stroke-width="2"/>
+        <line x1="365" y1="210" x2="730" y2="210" stroke="#1e293b" stroke-width="2"/>
+
+        <!-- Braco A (esquerdo) -->
+        <line x1="365" y1="30" x2="365" y2="55" stroke="#1e293b" stroke-width="2"/>
+        <rect x="348" y="55" width="34" height="32" rx="4" fill="#eff6ff" stroke="#0f3d68" stroke-width="2"/>
+        <text x="357" y="75" font-family="Times New Roman, serif" font-size="14" font-style="italic" fill="#0f3d68">q<tspan dy="2" font-size="10">b</tspan></text>
+        <line x1="365" y1="87" x2="365" y2="138" stroke="#1e293b" stroke-width="2"/>
+        <rect x="348" y="138" width="34" height="32" rx="4" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
+        <text x="357" y="158" font-family="Times New Roman, serif" font-size="14" font-style="italic" fill="#b45309">q<tspan dy="2" font-size="10">a</tspan></text>
+        <line x1="365" y1="170" x2="365" y2="210" stroke="#1e293b" stroke-width="2"/>
+
+        <!-- Braco B (direito) -->
+        <line x1="495" y1="30" x2="495" y2="55" stroke="#1e293b" stroke-width="2"/>
+        <rect x="478" y="55" width="34" height="32" rx="4" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
+        <text x="487" y="75" font-family="Times New Roman, serif" font-size="14" font-style="italic" fill="#b45309">q<tspan dy="2" font-size="10">a</tspan></text>
+        <line x1="495" y1="87" x2="495" y2="138" stroke="#1e293b" stroke-width="2"/>
+        <rect x="478" y="138" width="34" height="32" rx="4" fill="#eff6ff" stroke="#0f3d68" stroke-width="2"/>
+        <text x="487" y="158" font-family="Times New Roman, serif" font-size="14" font-style="italic" fill="#0f3d68">q<tspan dy="2" font-size="10">b</tspan></text>
+        <line x1="495" y1="170" x2="495" y2="210" stroke="#1e293b" stroke-width="2"/>
+
+        <!-- Tensao v_ab -->
+        <text x="415" y="125" font-family="Times New Roman, serif" font-size="15" fill="#0f3d68"><tspan font-style="italic">v</tspan><tspan dy="3" font-size="10" font-style="italic">ab</tspan><tspan dy="-3">(t)</tspan></text>
+
+        <!-- Capacitor C -->
+        <circle cx="620" cy="30" r="3.5" fill="#1e293b"/>
+        <circle cx="620" cy="210" r="3.5" fill="#1e293b"/>
+        <line x1="620" y1="30" x2="620" y2="112" stroke="#1e293b" stroke-width="2"/>
+        <line x1="604" y1="112" x2="636" y2="112" stroke="#0f3d68" stroke-width="2.5"/>
+        <line x1="604" y1="122" x2="636" y2="122" stroke="#0f3d68" stroke-width="2.5"/>
+        <line x1="620" y1="122" x2="620" y2="210" stroke="#1e293b" stroke-width="2"/>
+        <text x="585" y="122" font-family="Times New Roman, serif" font-size="15" font-style="italic" fill="#0f3d68">C</text>
+
+        <!-- Carga Ro -->
+        <polyline points="730,30 730,88 738,93 722,103 738,113 722,123 738,133 722,143 730,148 730,210" fill="none" stroke="#0f3d68" stroke-width="2"/>
+        <text x="745" y="124" font-family="Times New Roman, serif" font-size="15" fill="#0f3d68"><tspan font-style="italic">R</tspan><tspan dy="3" font-size="11" font-style="italic">o</tspan></text>
+        <text x="780" y="124" font-family="Times New Roman, serif" font-size="16" fill="#0f3d68"><tspan font-style="italic">V</tspan><tspan dy="3" font-size="11" font-style="italic">d</tspan></text>
+        <text x="780" y="50" font-family="Segoe UI, sans-serif" font-size="15" fill="#0f3d68">+</text>
+        <text x="780" y="203" font-family="Segoe UI, sans-serif" font-size="15" fill="#0f3d68">&#8722;</text>
+      </svg>
+      <div class="fig-caption"><strong>Figura 1:</strong> Topologia do Retificador PFC Monofásico de 4 Quadrantes em ponte completa de IGBTs (Cap. IX, Slide 30).</div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header"><span class="step-num">Dedução 1.1</span> Equacionamento Volt-Segundo e Eliminação do Bloqueio no Cruzamento por Zero</div>
+      <p>
+        Pela convenção de acionamento da Figura 1, quando <span class="math"><i>q<sub>a</sub></i> = 1</span> (<span class="math"><i>q<sub>b</sub></i> = 0</span>), o braço esquerdo conecta-se ao barramento negativo e o direito ao positivo, impondo <span class="math"><i>v<sub>ab</sub></i> = &minus;<i>V<sub>d</sub></i></span> (logo <span class="math"><i>v<sub>L</sub></i> = <i>v<sub>s</sub></i> + <i>V<sub>d</sub></i> &gt; 0</span>, elevando <span class="math"><i>i<sub>L</sub></i></span>); quando <span class="math"><i>q<sub>a</sub></i> = 0</span> (<span class="math"><i>q<sub>b</sub></i> = 1</span>), impõe-se <span class="math"><i>v<sub>ab</sub></i> = +<i>V<sub>d</sub></i></span> (<span class="math"><i>v<sub>L</sub></i> = <i>v<sub>s</sub></i> &minus; <i>V<sub>d</sub></i> &lt; 0</span>, reduzindo <span class="math"><i>i<sub>L</sub></i></span>). Aplicando o balanço Volt-Segundo em um período <span class="math"><i>T<sub>s</sub></i></span> com razão cíclica <span class="math"><i>d</i>(<i>t</i>)</span> de <span class="math"><i>q<sub>a</sub></i></span> (desprezando <span class="math"><i>r<sub>L</sub></i></span>):
+      </p>
+      <div class="eq-box">
+        <div class="eq-content">
+          <span>[<i>v<sub>s</sub></i>(<i>t</i>) + <i>V<sub>d</sub></i>] &middot; <i>d</i>(<i>t</i>) + [<i>v<sub>s</sub></i>(<i>t</i>) &minus; <i>V<sub>d</sub></i>] &middot; [1 &minus; <i>d</i>(<i>t</i>)] = 0 &nbsp;&rArr;&nbsp; <strong><i>d</i>(<i>t</i>) = <span class="frac"><span class="num">1</span><span class="den">2</span></span> <span style="font-size:1.15em">(</span>1 &minus; <span class="frac"><span class="num"><span class="hat"><i>V</i></span><sub><i>s</i></sub> sin(&omega;<sub><i>s</i></sub><i>t</i>)</span><span class="den"><i>V<sub>d</sub></i></span></span><span style="font-size:1.15em">)</span></strong></span>
+        </div>
+        <span class="eq-num">(Eq. 1.1)</span>
+      </div>
+      <p style="margin-bottom:0">
+        No cruzamento por zero (<span class="math"><i>v<sub>s</sub></i> = 0</span>), a tensão máxima disponível nos terminais do indutor passa a ser <span class="math">&plusmn;<i>V<sub>d</sub></i> = &plusmn;350 V</span>. Comparando com a queda reativa de pico da corrente nominal (<span class="math"><span class="hat"><i>I</i></span><sub><i>L</i></sub> = 21,8560 A</span> ideal ou <span class="math"><span class="hat"><i>I</i></span><sub><i>L,real</i></sub> = 23,654 A</span> com <span class="math"><i>r<sub>L</sub></i> = 0,5 &Omega;</span>) em <span class="math"><i>L<sub>d</sub></i> = 20 mH</span>:
+      </p>
+      <div class="eq-box result" style="margin-top:10px; margin-bottom:0">
+        <div class="eq-content">
+          <span><i>V<sub>d</sub></i> = <strong>350 V</strong> &gt; &radic;(<span class="hat"><i>V</i></span><sub><i>s</i></sub><sup>2</sup> + (&omega;<sub><i>s</i></sub><i>L<sub>d</sub></i><span class="hat"><i>I</i></span><sub><i>L,real</i></sub>)<sup>2</sup>) = &radic;(155,56<sup>2</sup> + 178,35<sup>2</sup>) = <strong>236,67 V</strong> &nbsp;(&#10003; Margem plena em todo o ciclo!)</span>
+        </div>
+        <span class="eq-num">(Eq. 1.2)</span>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO 2 -->
+    <!-- ===================================================================== -->
+    <h2 id="sec2"><span class="sec-badge">SEÇÃO 2</span> Dimensionamento de Potência: Indutor e Capacitor CC</h2>
+
+    <h3>2.1. Grandezas Nominais e Adoção da Indutância <i>L<sub>d</sub></i> = 20 mH</h3>
+    <p>
+      A partir das especificações nominais do PFC2 (<span class="math"><i>V<sub>s</sub></i> = 110 V<sub>rms</sub></span>, <span class="math"><i>f<sub>i</sub></i> = 60 Hz</span>, <span class="math"><i>V<sub>d</sub></i> = 350 V</span>, <span class="math"><i>P<sub>o</sub></i> = 1700 W</span>, <span class="math"><i>f<sub>sw</sub></i> = 20 kHz</span>), mantêm-se <span class="math"><span class="hat"><i>V</i></span><sub><i>s</i></sub> = 155,5635 V</span>, <span class="math">&omega;<sub><i>s</i></sub> = 376,9911 rad/s</span>, <span class="math"><i>I<sub>o</sub></i> = 4,8571 A</span>, <span class="math"><i>R<sub>o</sub></i> = 72,0588 &Omega;</span> e corrente de pico ideal <span class="math"><span class="hat"><i>I</i></span><sub><i>L</i></sub> = 21,8560 A</span> (ou <span class="math"><span class="hat"><i>I</i></span><sub><i>L,real</i></sub> = 23,654 A</span> considerando perdas em <span class="math"><i>r<sub>L</sub></i> = 0,5 &Omega;</span>). Como os 4 quadrantes eliminam a saturação no cruzamento por zero, não há necessidade de reduzir <span class="math"><i>L<sub>d</sub></i></span> para <span class="math">1 mH</span>: retoma-se o indutor nominal <strong><span class="math"><i>L<sub>d</sub></i> = 20 mH</span></strong> (<span class="math"><i>r<sub>L</sub></i> = 0,5 &Omega;</span>).
+    </p>
+    <p>
+      <em>Observação sobre a ondulação de corrente na modulação bipolar:</em> Enquanto no conversor Boost (2Q) a variação máxima vale <span class="math">&Delta;<i>I<sub>L,2Q</sub></i> = <span class="hat"><i>V</i></span><sub><i>s</i></sub><i>d<sub>min</sub>T<sub>s</sub></i>/<i>L<sub>d</sub></i> = 0,216 A</span> (<span class="math">0,99%</span>), na ponte completa bipolar o indutor comuta entre <span class="math">&plusmn;<i>V<sub>d</sub></i></span>, atingindo a excursão analítica máxima no cruzamento por zero (<span class="math"><i>d</i> = 0,5</span>):
+    </p>
+    <div class="eq-box">
+      <div class="eq-content">
+        <span>&Delta;<i>I<sub>L,bip(max)</sub></i> = <span class="frac"><span class="num"><i>V<sub>d</sub></i> &middot; 0,5 &middot; <i>T<sub>s</sub></i></span><span class="den"><i>L<sub>d</sub></i></span></span> = <span class="frac"><span class="num">350 &middot; 0,5 &middot; 50 &times; 10<sup>&minus;6</sup></span><span class="den">20 &times; 10<sup>&minus;3</sup></span></span> = <strong>0,4375 A</strong> &nbsp;(<span class="frac"><span class="num">0,4375</span><span class="den">23,654</span></span> = 1,85% de <span class="hat"><i>I</i></span><sub><i>L,real</i></sub>)</span>
+      </div>
+      <span class="eq-num">(Eq. 2.1)</span>
+    </div>
+
+    <h3>2.2. Redimensionamento Analítico do Capacitor CC (<i>C</i> = 800 &mu;F &rarr; 1500 &mu;F)</h3>
+    <div class="step-card">
+      <div class="step-header"><span class="step-num">Dedução 2.1</span> Influência da Energia Reativa de <i>L<sub>d</sub></i> = 20 mH no Ripple de 120 Hz em 4 Quadrantes</div>
+      <p>
+        Em 4 quadrantes com <span class="math"><i>L<sub>d</sub></i> = 20 mH</span>, a tensão reativa <span class="math"><i>v<sub>L</sub></i>(<i>t</i>) = &omega;<sub><i>s</i></sub><i>L<sub>d</sub></i><span class="hat"><i>I</i></span><sub><i>L</i></sub> cos(&omega;<sub><i>s</i></sub><i>t</i>)</span> é elevada (<span class="math">178,35 V</span> de pico para <span class="math"><span class="hat"><i>I</i></span><sub><i>L,real</i></sub> = 23,654 A</span>). Logo, além da potência ativa instantânea da rede <span class="math"><i>p<sub>in</sub></i>(<i>t</i>) = <i>P<sub>in</sub></i>[1 &minus; cos(2&omega;<sub><i>s</i></sub><i>t</i>)]</span>, circula entre o indutor e o barramento CC uma potência reativa oscilante em <span class="math">2&omega;<sub><i>s</i></sub></span> (<span class="math">120 Hz</span>):
+      </p>
+      <div class="eq-box">
+        <div class="eq-content">
+          <span><i>p<sub>L</sub></i>(<i>t</i>) = <i>L<sub>d</sub></i> <i>i<sub>s</sub></i>(<i>t</i>) <span class="frac"><span class="num"><i>di<sub>s</sub></i></span><span class="den"><i>dt</i></span></span> = <span class="frac"><span class="num">1</span><span class="den">2</span></span> &omega;<sub><i>s</i></sub> <i>L<sub>d</sub></i> <span class="hat"><i>I</i></span><sub><i>L,real</i></sub><sup>2</sup> sin(2&omega;<sub><i>s</i></sub><i>t</i>) = <i>Q<sub>L</sub></i> sin(2&omega;<sub><i>s</i></sub><i>t</i>)</span>
+        </div>
+        <span class="eq-num">(Eq. 2.2)</span>
+      </div>
+      <p>
+        Calculando as amplitudes ativa (<span class="math"><i>P<sub>in</sub></i></span>) e reativa (<span class="math"><i>Q<sub>L</sub></i></span>) e somando-as em quadratura para obter a potência alternada total de <span class="math">120 Hz</span> absorvida pelo capacitor (<span class="math"><i>P<sub>2f</sub></i> = &radic;(<i>P<sub>in</sub></i><sup>2</sup> + <i>Q<sub>L</sub></i><sup>2</sup>)</span>):
+      </p>
+      <div class="eq-box">
+        <div class="eq-content">
+          <span>
+            <i>P<sub>in</sub></i> = <span class="frac"><span class="num">155,5635 &middot; 23,654</span><span class="den">2</span></span> = 1839,9 W &nbsp;|&nbsp;
+            <i>Q<sub>L</sub></i> = <span class="frac"><span class="num">376,9911 &middot; 0,020 &middot; 23,654<sup>2</sup></span><span class="den">2</span></span> = 2109,4 var
+            <br>
+            <strong><i>P<sub>2f</sub></i> = &radic;(1839,9<sup>2</sup> + 2109,4<sup>2</sup>) = 2799,0 VA</strong> &nbsp;<span style="font-size:0.9rem;color:var(--muted)">(52% maior que <i>P<sub>in</sub></i>!)</span>
+          </span>
+        </div>
+        <span class="eq-num">(Eq. 2.3)</span>
+      </div>
+      <p>
+        Como <span class="math"><i>i<sub>C,2f</sub></i>(<i>t</i>) = <i>p<sub>dc,2f</sub></i>(<i>t</i>)/<i>V<sub>d</sub></i></span> e <span class="math">&Delta;<i>V<sub>C,pp</sub></i> = 2 &middot; <i>P<sub>2f</sub></i> / (2&omega;<sub><i>s</i></sub><i>C V<sub>d</sub></i>) = <i>P<sub>2f</sub></i> / (&omega;<sub><i>s</i></sub><i>C V<sub>d</sub></i>)</span>:
+        <br>&bull; Mantendo <span class="math"><i>C</i> = 800 &mu;F</span>, a ondulação pico a pico alcança <span class="math">&Delta;<i>V<sub>C,pp</sub></i> = 2799,0 / (376,9911 &middot; 800&mu; &middot; 350) = <strong>26,52 V (7,58% &gt; 5%)</strong></span>, violando o limite de <span class="math">5%</span>!
+        <br>&bull; Dimensionando <span class="math"><i>C</i></span> para garantir <span class="math">&Delta;<i>V<sub>C,pp</sub></i> &le; 5% &middot; <i>V<sub>d</sub></i> = 17,5 V</span>:
+      </p>
+      <div class="eq-box result" style="margin-bottom:0">
+        <div class="eq-content">
+          <span>
+            <i>C<sub>min,4Q</sub></i> = <span class="frac"><span class="num">2799,0</span><span class="den">376,9911 &middot; 17,5 &middot; 350</span></span> = <strong>1212,2 &mu;F</strong>
+            &nbsp;&rArr;&nbsp;
+            Adotado: <strong><i>C</i> = 1500 &mu;F</strong> &nbsp;(&Delta;<i>V<sub>C,pp</sub></i> = <strong>14,14 V = 4,04% &lt; 5% &#10003;</strong>)
+          </span>
+        </div>
+        <span class="eq-num">(Eq. 2.4)</span>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO 3 -->
+    <!-- ===================================================================== -->
+    <h2 id="sec3"><span class="sec-badge">SEÇÃO 3</span> Sistema de Controle em Cascata (PI-CP + PI-CPO)</h2>
+
+    <p>
+      Na estratégia de controle para 4 quadrantes (Figura 2), remove-se o bloco retificador de sinal <span class="math">|<i>x</i>|</span> da malha de sincronismo: a saída do PI de tensão (<span class="math"><span class="hat"><i>I</i></span><sub><i>L</i></sub><sup>*</sup></span>) multiplica diretamente o sinal senoidal normalizado <span class="math"><i>v<sub>s</sub></i>(<i>t</i>)/<span class="hat"><i>V</i></span><sub><i>s</i></sub> = sin(&omega;<sub><i>s</i></sub><i>t</i>)</span>, gerando uma referência bipolar <span class="math"><i>i<sub>L</sub><sup>*</sup></i>(<i>t</i>)</span> idêntica à forma de onda da rede.
+    </p>
+
+    <div class="fig-box">
+      <svg viewBox="0 0 880 185" width="100%" style="max-width:840px">
+        <defs>
+          <marker id="arrC" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f3d68"/>
+          </marker>
+          <marker id="arrRC" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+          </marker>
+        </defs>
+        <text x="8" y="74" font-family="Times New Roman, serif" font-size="15" fill="#0f3d68"><tspan font-style="italic">V</tspan><tspan dy="3" font-size="11" font-style="italic">o</tspan><tspan dy="-8" font-size="11">*</tspan><tspan dy="5"> = 350V</tspan></text>
+        <line x1="80" y1="69" x2="108" y2="69" stroke="#0f3d68" stroke-width="2" marker-end="url(#arrC)"/>
+        <circle cx="124" cy="69" r="15" fill="#fff" stroke="#0f3d68" stroke-width="2"/>
+        <text x="118" y="75" font-family="Times New Roman, serif" font-size="16" fill="#0f3d68">&#931;</text>
+        <text x="97" y="62" font-family="Segoe UI, sans-serif" font-size="13" fill="#15803d">+</text>
+        <text x="129" y="99" font-family="Segoe UI, sans-serif" font-size="15" fill="#b91c1c">&#8722;</text>
+
+        <line x1="139" y1="69" x2="168" y2="69" stroke="#0f3d68" stroke-width="2" marker-end="url(#arrC)"/>
+        <rect x="170" y="47" width="98" height="44" rx="6" fill="#eff6ff" stroke="#0f3d68" stroke-width="2"/>
+        <text x="186" y="66" font-family="Segoe UI, sans-serif" font-size="13" font-weight="bold" fill="#0f3d68">PI Tensão</text>
+        <text x="183" y="83" font-family="Segoe UI, sans-serif" font-size="11" fill="#1d4ed8">0,010 / 0,054</text>
+
+        <line x1="268" y1="69" x2="306" y2="69" stroke="#0f3d68" stroke-width="2" marker-end="url(#arrC)"/>
+        <text x="277" y="60" font-family="Times New Roman, serif" font-size="14" fill="#b45309"><tspan font-style="italic">&#206;</tspan><tspan dy="3" font-size="10" font-style="italic">L</tspan><tspan dy="-7" font-size="10">*</tspan></text>
+        <rect x="308" y="51" width="36" height="36" rx="4" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
+        <text x="319" y="75" font-family="Segoe UI, sans-serif" font-size="18" fill="#b45309">&#215;</text>
+        <line x1="326" y1="18" x2="326" y2="49" stroke="#b45309" stroke-width="2" marker-end="url(#arrRC)"/>
+        <text x="262" y="13" font-family="Times New Roman, serif" font-size="13" fill="#b45309"><tspan font-style="italic">v</tspan><tspan dy="3" font-size="10" font-style="italic">s</tspan><tspan dy="-3"> / 155,56 = sin(&#969;</tspan><tspan dy="3" font-size="10" font-style="italic">s</tspan><tspan dy="-3" font-style="italic">t</tspan><tspan>) (sem |x|)</tspan></text>
+
+        <line x1="344" y1="69" x2="388" y2="69" stroke="#0f3d68" stroke-width="2" marker-end="url(#arrC)"/>
+        <text x="355" y="60" font-family="Times New Roman, serif" font-size="14" fill="#0f3d68"><tspan font-style="italic">i</tspan><tspan dy="3" font-size="10" font-style="italic">L</tspan><tspan dy="-7" font-size="10">*</tspan></text>
+        <circle cx="404" cy="69" r="15" fill="#fff" stroke="#0f3d68" stroke-width="2"/>
+        <text x="398" y="75" font-family="Times New Roman, serif" font-size="16" fill="#0f3d68">&#931;</text>
+        <text x="377" y="62" font-family="Segoe UI, sans-serif" font-size="13" fill="#15803d">+</text>
+        <text x="409" y="99" font-family="Segoe UI, sans-serif" font-size="15" fill="#b91c1c">&#8722;</text>
+
+        <line x1="419" y1="69" x2="448" y2="69" stroke="#0f3d68" stroke-width="2" marker-end="url(#arrC)"/>
+        <rect x="450" y="47" width="102" height="44" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
+        <text x="462" y="66" font-family="Segoe UI, sans-serif" font-size="13" font-weight="bold" fill="#b45309">PI Corrente</text>
+        <text x="470" y="83" font-family="Segoe UI, sans-serif" font-size="11" fill="#92400e">80 / 0,020</text>
+
+        <line x1="552" y1="69" x2="580" y2="69" stroke="#0f3d68" stroke-width="2" marker-end="url(#arrC)"/>
+        <rect x="582" y="47" width="84" height="44" rx="6" fill="#f8fafc" stroke="#0f3d68" stroke-width="2"/>
+        <text x="593" y="65" font-family="Segoe UI, sans-serif" font-size="12" font-weight="bold" fill="#0f3d68">PWM Bip.</text>
+        <text x="598" y="82" font-family="Times New Roman, serif" font-size="12" font-style="italic" fill="#475569">q<tspan dy="2" font-size="9">a</tspan><tspan dy="-2">, q</tspan><tspan dy="2" font-size="9">b</tspan><tspan dy="-2"> = !q</tspan><tspan dy="2" font-size="9">a</tspan></text>
+
+        <line x1="666" y1="69" x2="694" y2="69" stroke="#0f3d68" stroke-width="2" marker-end="url(#arrC)"/>
+        <rect x="696" y="47" width="60" height="44" rx="6" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+        <text x="709" y="74" font-family="Times New Roman, serif" font-size="15" fill="#15803d"><tspan font-style="italic">G</tspan><tspan dy="3" font-size="11" font-style="italic">i</tspan><tspan dy="-3">(s)</tspan></text>
+
+        <line x1="756" y1="69" x2="788" y2="69" stroke="#0f3d68" stroke-width="2" marker-end="url(#arrC)"/>
+        <rect x="790" y="47" width="60" height="44" rx="6" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+        <text x="803" y="74" font-family="Times New Roman, serif" font-size="15" fill="#15803d"><tspan font-style="italic">G</tspan><tspan dy="3" font-size="11" font-style="italic">v</tspan><tspan dy="-3">(s)</tspan></text>
+
+        <line x1="850" y1="69" x2="875" y2="69" stroke="#0f3d68" stroke-width="2"/>
+        <text x="857" y="60" font-family="Times New Roman, serif" font-size="15" fill="#0f3d68"><tspan font-style="italic">v</tspan><tspan dy="3" font-size="10" font-style="italic">o</tspan></text>
+
+        <circle cx="772" cy="69" r="3" fill="#0f3d68"/>
+        <polyline points="772,69 772,126 404,126 404,86" fill="none" stroke="#0f3d68" stroke-width="1.8" marker-end="url(#arrC)"/>
+        <text x="545" y="120" font-family="Segoe UI, sans-serif" font-size="12" fill="#475569">Malha Interna de Corrente (Bipolar)</text>
+
+        <circle cx="862" cy="69" r="3" fill="#0f3d68"/>
+        <polyline points="862,69 862,162 124,162 124,86" fill="none" stroke="#0f3d68" stroke-width="1.8" marker-end="url(#arrC)"/>
+        <text x="445" y="156" font-family="Segoe UI, sans-serif" font-size="12" fill="#475569">Malha Externa de Tensão</text>
+      </svg>
+      <div class="fig-caption"><strong>Figura 2:</strong> Diagrama de blocos do controle em cascata para a alternativa em 4 quadrantes.</div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header"><span class="step-num">Dedução 3.1</span> Sintonia Analítica do PI de Corrente (PI-CPO) e do PI de Tensão (PI-CP)</div>
+      <p>
+        <strong>1) Malha de Corrente (PI-CPO, <i>L<sub>d</sub></i> = 20 mH, <i>r<sub>L</sub></i> = 0,5 &Omega;):</strong> Mantendo o critério <span class="math"><i>T<sub>si</sub></i> = 500 &mu;s</span> da Etapa 3 do projeto principal (<span class="math"><i>T<sub>ii,CP</sub></i> = <i>L<sub>d</sub></i>/<i>r<sub>L</sub></i> = 0,040 s</span>; <span class="math"><i>K<sub>pi,CP</sub></i> = 4<i>L<sub>d</sub></i>/<i>T<sub>si</sub></i> = 160</span>) e dividindo por 2 (PI-CPO):
+      </p>
+      <div class="eq-box result">
+        <div class="eq-content">
+          <span><strong>PI-CPO (Corrente, 20 mH):</strong> &nbsp; <strong><i>K<sub>pi</sub></i> = 80</strong> &nbsp;|&nbsp; <strong><i>T<sub>ii</sub></i> = 0,020 s</strong></span>
+        </div>
+        <span class="eq-num">(Eq. 3.1)</span>
+      </div>
+      <p>
+        <strong>2) Malha de Tensão (PI-CP, <i>C</i> = 1500 &mu;F, <i>R<sub>o</sub></i> = 72,0588 &Omega;):</strong> Na operação regulada por balanço de potência (<span class="math"><i>P<sub>in</sub></i> = <i>V<sub>o</sub></i><i>i<sub>dc</sub></i> = <i>V<sub>o</sub></i><sup>2</sup>/<i>R<sub>o</sub></i></span>), linearizando em torno do ponto nominal <span class="math"><i>V<sub>o</sub></i> = <i>V<sub>d</sub></i> + &Delta;<i>v<sub>o</sub></i></span> para potência de entrada controlada constante, a variação líquida de corrente no capacitor é <span class="math"><i>C</i>(<i>d</i>&Delta;<i>v<sub>o</sub></i>/<i>dt</i>) = &Delta;<i>i<sub>dc</sub></i> &minus; &Delta;<i>v<sub>o</sub></i>/<i>R<sub>o</sub></i> &minus; (<i>P<sub>o</sub></i>/<i>V<sub>d</sub></i><sup>2</sup>)&Delta;<i>v<sub>o</sub></i> = &Delta;<i>i<sub>dc</sub></i> &minus; (2/<i>R<sub>o</sub></i>)&Delta;<i>v<sub>o</sub></i></span>. Assim, o polo real de pequeno sinal da planta de potência constante situa-se em <span class="math">2/(<i>R<sub>o</sub>C</i>)</span>, fornecendo a constante de tempo de cancelamento exata para evitar cauda lenta de acomodação:
+      </p>
+      <div class="eq-box">
+        <div class="eq-content">
+          <span><i>T<sub>iv</sub></i> = <span class="frac"><span class="num"><i>R<sub>o</sub> C</i></span><span class="den">2</span></span> = <span class="frac"><span class="num">72,0588 &middot; 1500 &times; 10<sup>&minus;6</sup></span><span class="den">2</span></span> = <strong>0,0540 s</strong></span>
+        </div>
+        <span class="eq-num">(Eq. 3.2)</span>
+      </div>
+      <p>
+        Para o ganho proporcional <span class="math"><i>K<sub>pv</sub></i></span>, com <span class="math">&Delta;<i>V<sub>C,pico</sub></i> = 7,07 V</span> (Eq. 2.4) e <span class="math"><span class="hat"><i>I</i></span><sub><i>L,real</i></sub> = 23,654 A</span>, impondo a contribuição de 3º harmônico <span class="math"><i>THD<sub>3</sub></i> &cong; <i>K<sub>pv</sub></i>&Delta;<i>V<sub>C,pico</sub></i> / (2<span class="hat"><i>I</i></span><sub><i>L,real</i></sub>) &lt; 0,15%</span>:
+      </p>
+      <div class="eq-box result" style="margin-bottom:0">
+        <div class="eq-content">
+          <span>
+            <i>K<sub>pv</sub></i> &lt; <span class="frac"><span class="num">0,0015 &middot; 2 &middot; 23,654</span><span class="den">7,07</span></span> = 0,01004
+            &nbsp;&rArr;&nbsp;
+            Adotado: <strong><i>K<sub>pv</sub></i> = 0,010</strong> &nbsp;|&nbsp; <strong><i>T<sub>iv</sub></i> = 0,054 s</strong>
+          </span>
+        </div>
+        <span class="eq-num">(Eq. 3.3)</span>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO 4 -->
+    <!-- ===================================================================== -->
+    <h2 id="sec4"><span class="sec-badge">SEÇÃO 4</span> Resultados Obtidos no PSIM e Verificação das Metas</h2>
+
+    <p>
+      Simulou-se o circuito em ponte completa de 4 quadrantes no <strong>PSIM / SimView</strong> com passo <span class="math">&Delta;<i>t</i> = 1 &mu;s</span> e tempo total de <span class="math">5,0 s</span>, efetuando-se as medições em regime permanente na janela exata de 4 ciclos de <span class="math">60 Hz</span> (<span class="math"><i>t</i> = 4,9208 s</span> a <span class="math">4,9874 s</span>):
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Parâmetro / Métrica Avaliada</th>
+          <th>Meta da Atividade</th>
+          <th>Resultado Analítico</th>
+          <th>Medição no PSIM / SimView</th>
+          <th>Situação</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Indutor de entrada (<span class="math"><i>L<sub>d</sub></i> / <i>r<sub>L</sub></i></span>)</strong></td>
+          <td>&mdash;</td>
+          <td>20 mH / 0,5 &Omega;</td>
+          <td><code class="param">20m</code> / <code class="param">0.5</code></td>
+          <td>Nominal mantido</td>
+        </tr>
+        <tr>
+          <td><strong>Capacitor CC (<span class="math"><i>C</i></span>) e Carga (<span class="math"><i>R<sub>o</sub></i></span>)</strong></td>
+          <td>&mdash;</td>
+          <td>1500 &mu;F / 72,06 &Omega;</td>
+          <td><code class="param">1500u</code> / <code class="param">72.06</code></td>
+          <td>Redimensionado (Eq. 2.4)</td>
+        </tr>
+        <tr>
+          <td><strong>PI Tensão (PI-CP) / PI Corrente (PI-CPO)</strong></td>
+          <td>&mdash;</td>
+          <td>0,010 / 0,054 s &bull; 80 / 0,020 s</td>
+          <td><code class="param">0.010 / 0.054</code> &bull; <code class="param">80 / 20m</code></td>
+          <td>Eqs. (3.1)–(3.3)</td>
+        </tr>
+        <tr class="highlight-row">
+          <td><strong>Fator de Potência (<span class="math"><i>FP</i></span>)</strong></td>
+          <td>&gt; 0,98</td>
+          <td>&cong; 1,000</td>
+          <td><strong>1,000</strong> (<code class="param">1.00003e+00</code>)</td>
+          <td><span class="badge-right">&#10003; Atende</span></td>
+        </tr>
+        <tr class="highlight-row">
+          <td><strong>Distorção Harmônica Total (<span class="math"><i>THD<sub>i</sub></i></span>)</strong></td>
+          <td>&lt; 0,20%</td>
+          <td>&cong; 0,15% (3º harm.)</td>
+          <td><strong>0,164%</strong> (<code class="param">1.63684e-03</code>)</td>
+          <td><span class="badge-right">&#10003; Atende</span></td>
+        </tr>
+        <tr class="highlight-row">
+          <td><strong>Tensão de Saída (<span class="math"><i>V<sub>o</sub></i></span>) e Ondulação (<span class="math">&Delta;<i>V<sub>o,pp</sub></i></span>)</strong></td>
+          <td>350 V &bull; &lt; 5%</td>
+          <td>350,0 V &bull; 4,04%</td>
+          <td><strong>349,8 V</strong> (342,9&ndash;356,7 V &bull; <strong>3,94%</strong>)</td>
+          <td><span class="badge-right">&#10003; Atende</span></td>
+        </tr>
+        <tr class="highlight-row">
+          <td><strong>Corrente de Saída (<span class="math"><i>I<sub>o</sub></i></span>) e Pico CA (<span class="math"><span class="hat"><i>I</i></span><sub><i>s</i></sub></span>)</strong></td>
+          <td>4,86 A &bull; 23,65 A</td>
+          <td>4,857 A &bull; 23,654 A</td>
+          <td><strong>4,854 A</strong> (4,758&ndash;4,949 A) &bull; <strong>23,68 A</strong></td>
+          <td><span class="badge-right">&#10003; Atende</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="fig-box">
+      <div class="img-slot tall">Espaço reservado para inserção da imagem do circuito de 4 quadrantes no PSIM</div>
+      <div class="fig-caption"><strong>Figura 4.1:</strong> Esquemático do retificador PFC2 em 4 quadrantes implementado no PSIM (<span class="math"><i>L<sub>d</sub></i> = 20 mH</span>, <span class="math"><i>C</i> = 1500 &mu;F</span>, controle sem <span class="math">|<i>x</i>|</span>).</div>
+    </div>
+
+    <div class="fig-box">
+      <div class="img-slot tall">Espaço reservado para inserção do gráfico de <i>V<sub>s</sub></i> e <i>I<sub>s</sub></i> com <i>FP</i> = 1,000 e <i>THD<sub>i</sub></i> = 0,164% (SimView)</div>
+      <div class="fig-caption"><strong>Figura 4.2:</strong> Formas de onda da tensão (<span class="math"><i>v<sub>s</sub></i></span>) e corrente de entrada (<span class="math"><i>i<sub>s</sub></i></span>) na janela de 4 ciclos (<span class="math">4,921 s</span> a <span class="math">4,987 s</span>).</div>
+    </div>
+
+    <div class="two-col">
+      <div class="fig-box" style="margin:0">
+        <div class="img-slot">Espaço reservado para gráfico de <i>V<sub>o</sub></i> (completo até 5 s e detalhamento de 3,94%)</div>
+        <div class="fig-caption"><strong>Figura 4.3:</strong> Tensão de saída estabilizada em <span class="math"><i>V<sub>o</sub></i> = 349,8 V</span> (<span class="math">&Delta;<i>V<sub>o,pp</sub></i> = 13,8 V = 3,94%</span>).</div>
+      </div>
+      <div class="fig-box" style="margin:0">
+        <div class="img-slot">Espaço reservado para gráfico de <i>I<sub>o</sub></i> = 4,854 A em regime permanente</div>
+        <div class="fig-caption"><strong>Figura 4.4:</strong> Corrente de carga <span class="math"><i>I<sub>o</sub></i></span> oscilando entre <span class="math">4,758 A</span> e <span class="math">4,949 A</span> (<span class="math">4,854 A</span> médios).</div>
+      </div>
+    </div>
+
+    <div class="callout ok">
+      <span class="callout-title">Conclusão do Estudo em 4 Quadrantes</span>
+      <p style="margin-top:4px; margin-bottom:0">
+        Comprova-se analítica e computacionalmente que a transição para a ponte completa de <strong>4 quadrantes</strong> elimina o bloqueio de <span class="math"><i>di<sub>L</sub></i>/<i>dt</i></span> no cruzamento por zero mesmo mantendo <span class="math"><i>L<sub>d</sub></i> = 20 mH</span>. Contudo, para atender simultaneamente a <span class="math"><i>THD<sub>i</sub></i> &lt; 0,20%</span> e ondulação de barramento <span class="math">&Delta;<i>V<sub>o,pp</sub></i> &lt; 5%</span>, foi indispensável contabilizar a potência reativa de <span class="math">120 Hz</span> no dimensionamento do capacitor (<span class="math"><i>C</i> = 1500 &mu;F</span>), cancelar o polo da planta de potência constante (<span class="math"><i>T<sub>iv</sub></i> = <i>R<sub>o</sub>C</i>/2 = 0,054 s</span>) e atenuar o ganho da malha de tensão (<span class="math"><i>K<sub>pv</sub></i> = 0,010</span>), atingindo <strong><span class="math"><i>FP</i> &cong; 1,000</span></strong>, <strong><span class="math"><i>THD<sub>i</sub></i> = 0,164%</span></strong> e <strong><span class="math">&Delta;<i>V<sub>o,pp</sub></i> = 3,94%</span></strong>.
+      </p>
+    </div>
+
+  </div>
+</body>
+</html>

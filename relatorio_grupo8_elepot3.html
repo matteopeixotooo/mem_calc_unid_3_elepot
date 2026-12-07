@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relatório Analítico e Guia Passo a Passo — Grupo 8 (PFC2) | Eletrônica de Potência UFRN</title>
+  <style>
+    :root {
+      --primary: #0f3d68;
+      --primary-light: #1d5a96;
+      --accent: #c2410c;
+      --accent-soft: #fff7ed;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --info: #1d4ed8;
+      --info-soft: #eff6ff;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --eq-bg: #f8fafc;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 64px;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.68;
+      font-size: 16px;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      padding: 44px 48px;
+    }
+
+    /* Cabeçalho Institucional UFRN */
+    .inst-header {
+      text-align: center;
+      border-bottom: 3px double var(--primary);
+      padding-bottom: 22px;
+      margin-bottom: 28px;
+    }
+    .inst-header .uni {
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+    }
+    .inst-header .dept {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .inst-header h1 {
+      font-size: 1.65rem;
+      color: #0f172a;
+      margin: 16px 0 6px;
+    }
+    .inst-header .sub {
+      font-size: 1.02rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 24px;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 28px;
+      font-size: 0.94rem;
+    }
+    .meta-grid div strong { color: var(--primary); }
+    .editable-line {
+      border-bottom: 1px dashed #64748b;
+      display: inline-block;
+      min-width: 210px;
+      padding: 0 4px;
+      color: #334155;
+    }
+
+    /* Navegação rápida */
+    .toc {
+      background: var(--info-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      padding: 16px 22px;
+      margin-bottom: 34px;
+    }
+    .toc h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: var(--primary);
+    }
+    .toc ol {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 24px;
+      font-size: 0.93rem;
+    }
+    .toc a {
+      color: var(--primary-light);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .toc a:hover { text-decoration: underline; }
+
+    h2 {
+      color: var(--primary);
+      font-size: 1.4rem;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 8px;
+      margin-top: 42px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h2 .sec-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.85rem;
+      padding: 3px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.03em;
+    }
+
+    h3 {
+      color: #0f172a;
+      font-size: 1.15rem;
+      margin-top: 28px;
+      margin-bottom: 10px;
+      border-left: 4px solid var(--accent);
+      padding-left: 10px;
+    }
+
+    h4 {
+      color: var(--primary-light);
+      font-size: 1.02rem;
+      margin-top: 20px;
+      margin-bottom: 8px;
+    }
+
+    p { margin: 10px 0; text-align: justify; }
+
+    /* Tabelas */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0;
+      font-size: 0.95rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      text-align: left;
+    }
+    th {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    tr.highlight-row td {
+      background: #fef3c7 !important;
+      font-weight: 600;
+    }
+
+    /* Caixas didáticas ("Professor Explicando", Alertas, Erros, Sucesso) */
+    .callout {
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 18px 0;
+      border-left: 5px solid;
+    }
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: block;
+      font-size: 0.98rem;
+    }
+    .callout.teach {
+      background: var(--info-soft);
+      border-color: var(--info);
+    }
+    .callout.teach .callout-title { color: var(--info); }
+
+    .callout.warn {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .callout.warn .callout-title { color: var(--accent); }
+
+    .callout.error {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+    }
+    .callout.error .callout-title { color: var(--danger); }
+
+    .callout.ok {
+      background: var(--success-soft);
+      border-color: var(--success);
+    }
+    .callout.ok .callout-title { color: var(--success); }
+
+    /* Tipografia Matemática Nativa (Funciona 100% Offline, estilo LaTeX) */
+    .math, .eq-box {
+      font-family: "Cambria Math", "Latin Modern Math", "STIX Two Math", "Times New Roman", serif;
+    }
+    .math {
+      font-size: 1.06em;
+      white-space: nowrap;
+    }
+    .eq-box {
+      background: var(--eq-bg);
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid var(--primary-light);
+      border-radius: 8px;
+      padding: 14px 20px;
+      margin: 14px 0;
+      font-size: 1.13rem;
+      overflow-x: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .eq-box.result {
+      background: #eff6ff;
+      border: 2px solid var(--primary);
+      box-shadow: 0 2px 8px rgba(15, 61, 104, 0.08);
+    }
+    .eq-content {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0 auto;
+    }
+    .eq-num {
+      font-family: "Segoe UI", sans-serif;
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      line-height: 1.2;
+    }
+    .frac > .num {
+      border-bottom: 1.4px solid currentColor;
+      padding: 0 5px 2px;
+      text-align: center;
+    }
+    .frac > .den {
+      padding: 2px 5px 0;
+      text-align: center;
+    }
+    .int-wrap {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 2px;
+    }
+    .int-sym {
+      font-size: 1.65em;
+      line-height: 1;
+      margin-right: 2px;
+    }
+    .int-lims {
+      display: inline-flex;
+      flex-direction: column;
+      font-size: 0.68em;
+      line-height: 1.05;
+      margin-right: 3px;
+      text-align: left;
+    }
+    .hat {
+      position: relative;
+      display: inline-block;
+    }
+    .hat::after {
+      content: "^";
+      position: absolute;
+      top: -0.52em;
+      left: 50%;
+      transform: translateX(-46%) scaleX(1.25);
+      font-size: 0.78em;
+      font-style: normal;
+    }
+    .bar {
+      text-decoration: overline;
+    }
+    .tilde {
+      position: relative;
+      display: inline-block;
+    }
+    .tilde::after {
+      content: "~";
+      position: absolute;
+      top: -0.58em;
+      left: 50%;
+      transform: translateX(-48%);
+      font-size: 0.8em;
+      font-style: normal;
+    }
+
+    /* Passo a passo numerado */
+    .step-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin: 18px 0;
+      background: #ffffff;
+    }
+    .step-header {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1.03rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .step-num {
+      background: #dbeafe;
+      color: var(--primary);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 0.82rem;
+    }
+
+    /* Figuras e SVGs */
+    .fig-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      padding: 16px;
+      margin: 22px 0;
+      text-align: center;
+    }
+    .fig-box img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+    }
+    .fig-caption {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    code.param {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-family: Consolas, monospace;
+      font-size: 0.92em;
+      color: #0f172a;
+    }
+
+    .badge-wrong {
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+    .badge-right {
+      background: #dcfce7;
+      color: #166534;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 760px) {
+      .container { padding: 24px 18px; }
+      .meta-grid, .toc ol, .two-col { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; font-size: 11.5pt; }
+      .container { box-shadow: none; border: none; padding: 0; max-width: 100%; }
+      .toc, .no-print { display: none; }
+      h2 { page-break-after: avoid; }
+      .step-card, .eq-box, .fig-box, .callout { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- CABEÇALHO OFICIAL -->
+    <header class="inst-header">
+      <div class="uni">Universidade Federal do Rio Grande do Norte – UFRN</div>
+      <div class="dept">Centro de Tecnologia (CT) • Departamento de Engenharia Elétrica (DEE)</div>
+      <div class="dept">Disciplina: Eletrônica de Potência • Prof. Dr. Ricardo Lúcio de Araújo Ribeiro</div>
+      <h1>3ª Atividade Extra — Projeto e Controle de Retificador PFC Monofásico</h1>
+      <div class="sub">Grupo 8 • Retificador PFC2 (Topologia 2 Quadrantes) • Controle PI-CP (Tensão) + PI-CPO (Corrente)</div>
+    </header>
+
+    <section class="meta-grid">
+      <div><strong>Aluno 1:</strong> <span class="editable-line" contenteditable="true">&nbsp;</span> <strong>Mat.:</strong> <span class="editable-line" style="min-width:90px" contenteditable="true">&nbsp;</span></div>
+      <div><strong>Aluno 2:</strong> <span class="editable-line" contenteditable="true">&nbsp;</span> <strong>Mat.:</strong> <span class="editable-line" style="min-width:90px" contenteditable="true">&nbsp;</span></div>
+      <div><strong>Aluno 3:</strong> <span class="editable-line" contenteditable="true">&nbsp;</span> <strong>Mat.:</strong> <span class="editable-line" style="min-width:90px" contenteditable="true">&nbsp;</span></div>
+      <div><strong>Aluno 4:</strong> <span class="editable-line" contenteditable="true">&nbsp;</span> <strong>Mat.:</strong> <span class="editable-line" style="min-width:90px" contenteditable="true">&nbsp;</span></div>
+    </section>
+
+    <!-- SUMÁRIO -->
+    <nav class="toc">
+      <h3>Sumário Navegável do Relatório e Aula Passo a Passo</h3>
+      <ol>
+        <li><a href="#sec1">Identificação do Grupo 8 e Princípio Físico do PFC</a></li>
+        <li><a href="#sec2">Quesito 1 — Dedução e Dimensionamento de <i>L<sub>d</sub></i> e <i>C</i></a></li>
+        <li><a href="#sec3">Quesito 2 — Equacionamento e Teste em Malha Aberta</a></li>
+        <li><a href="#sec4">Quesito 3 — Dedução dos Controladores PI-CP e PI-CPO</a></li>
+        <li><a href="#sec5">Quesitos 4 e 5 — Simulação, Dedução Analítica e Limites Físicos</a></li>
+        <li><a href="#sec6">Diagnóstico Completo: O Que Deu Errado no Seu Circuito PSIM</a></li>
+      </ol>
+    </nav>
+
+    <div class="callout teach no-print">
+      <span class="callout-title">💡 Como ler este documento (Modo Estudo + Modo Entrega)</span>
+      Este relatório foi escrito exatamente na metodologia dos Capítulos VIII e IX do Prof. Ricardo Lúcio: <strong>nenhuma fórmula é jogada pronta</strong>. Toda equação parte das leis físicas básicas (<span class="math"><i>v<sub>L</sub></i> = <i>L</i> <i>di<sub>L</sub></i>/<i>dt</i></span>, <span class="math"><i>i<sub>C</sub></i> = <i>C</i> <i>dv<sub>C</sub></i>/<i>dt</i></span>, LKT, LKC e Transformada de Laplace). Os quadros azuis <strong>"Entendendo a Física Passo a Passo"</strong> explicam o raciocínio do zero para você aprender rápido, e a <a href="#sec6"><strong>Seção 6</strong></a> disseca todos os erros do circuito que vocês montaram no PSIM com a tabela pronta do que alterar. Dica: os campos de nome/matrícula no topo são editáveis — basta clicar, preencher e apertar <code class="param">Ctrl + P</code> se quiser salvar em PDF!
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO 1 -->
+    <!-- ===================================================================== -->
+    <h2 id="sec1"><span class="sec-badge">SEÇÃO 1</span> Identificação do Grupo 8 e Princípio Físico do Retificador PFC</h2>
+
+    <h3>1.1. Especificações de Projeto do Grupo 8</h3>
+    <p>
+      De acordo com a tabela de especificações da <em>3ª Atividade Extra</em>, ao <strong>Grupo 8</strong> correspondem o conjunto de parâmetros do <strong>Retificador PFC2</strong>, a topologia monofásica de <strong>2 quadrantes</strong> e a estratégia de controle em cascata <strong>PI-CP + PI-CPO</strong>:
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Parâmetro de Projeto (Retificador PFC2)</th>
+          <th>Símbolo</th>
+          <th>Valor Especificado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Tensão eficaz da rede elétrica (entrada CA)</td>
+          <td class="math"><i>V<sub>s</sub></i></td>
+          <td><strong>110 V (rms)</strong></td>
+        </tr>
+        <tr>
+          <td>Frequência fundamental da rede elétrica</td>
+          <td class="math"><i>f<sub>i</sub></i> (ou <i>f<sub>s</sub></i>)</td>
+          <td><strong>60 Hz</strong></td>
+        </tr>
+        <tr>
+          <td>Tensão média de saída no barramento CC</td>
+          <td class="math"><i>V<sub>d</sub></i> (ou <i>V<sub>o</sub></i>)</td>
+          <td><strong>350 V</strong></td>
+        </tr>
+        <tr>
+          <td>Potência ativa nominal de saída</td>
+          <td class="math"><i>P<sub>o</sub></i></td>
+          <td><strong>1700 W</strong></td>
+        </tr>
+        <tr>
+          <td>Frequência de chaveamento do conversor</td>
+          <td class="math"><i>f<sub>sw</sub></i></td>
+          <td><strong>20 kHz</strong> (<span class="math"><i>T<sub>s</sub></i> = 50 &mu;s</span>)</td>
+        </tr>
+        <tr>
+          <td>Ondulação (<em>ripple</em>) máxima da tensão de saída</td>
+          <td class="math">&Delta;<i>v<sub>C(max)</sub></i></td>
+          <td><strong>5% de <i>V<sub>d</sub></i></strong></td>
+        </tr>
+        <tr>
+          <td>Ondulação (<em>ripple</em>) máxima da corrente de entrada</td>
+          <td class="math">&Delta;<i>I<sub>L(max)</sub></i></td>
+          <td><strong>1% de <span class="hat"><i>I</i></span><sub><i>L</i></sub></strong></td>
+        </tr>
+        <tr class="highlight-row">
+          <td>Topologia e Estratégia do <strong>Grupo 8</strong></td>
+          <td>Tensão + Corrente</td>
+          <td><strong>2 Quadrantes • Malha de Tensão: PI-CP | Malha de Corrente: PI-CPO</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout teach">
+      <span class="callout-title">📘 Entendendo a Física do Zero: O que é um Retificador PFC de 2 Quadrantes?</span>
+      <p style="margin-top:4px">
+        Conforme visto no <strong>Capítulo VIII (Slides 3, 4 e 23)</strong>, um retificador a diodos comum ligado diretamente a um grande capacitor só conduz corrente nos curtos instantes em que <span class="math">|<i>v<sub>s</sub></i>(<i>t</i>)|</span> supera a tensão do capacitor. Isso gera pulsos estreitos e altíssimos de corrente, com distorção harmônica total (<span class="math">THD<sub><i>i</i></sub></span>) frequentemente acima de 80% e baixo Fator de Potência, pois:
+      </p>
+      <div class="eq-box" style="margin:10px 0">
+        <div class="eq-content">
+          <span><i>FP</i> = <span class="frac"><span class="num"><i>I<sub>s1</sub></i></span><span class="den"><i>I<sub>s</sub></i></span></span> &middot; cos(&phi;<sub>1</sub>) = <span class="frac"><span class="num"><i>DPF</i></span><span class="den">&radic;(1 + <i>THD<sub>i</sub></i><sup>2</sup>)</span></span></span>
+        </div>
+        <span class="eq-num">(Eq. 1.1)</span>
+      </div>
+      <p style="margin-bottom:0">
+        Para obter <span class="math"><i>FP</i> &rarr; 1</span>, precisamos de duas coisas simultâneas: <strong>(1)</strong> deslocamento angular nulo (<span class="math">&phi;<sub>1</sub> = 0 &rArr; <i>DPF</i> = cos(0) = 1</span>) e <strong>(2)</strong> corrente perfeitamente senoidal sem harmônicos (<span class="math"><i>THD<sub>i</sub></i> &rarr; 0</span>). No <strong>PFC de 2 quadrantes</strong> (<strong>Cap. IX, Slide 3</strong>), colocamos uma ponte de diodos não controlada seguida de um <strong>conversor CC-CC Boost (elevador)</strong>. A ponte retifica a tensão da rede (<span class="math">|<i>v<sub>s</sub></i>(<i>t</i>)|</span>) e o IGBT do Boost chaveia a 20 kHz controlando a corrente do indutor <span class="math"><i>i<sub>L</sub></i>(<i>t</i>)</span> para que ela copie exatamente o formato de <span class="math">|<i>v<sub>s</sub></i>(<i>t</i>)|</span>. Quando a ponte "desdobra" essa corrente para o lado CA, a rede enxerga uma senoide pura <span class="math"><i>i<sub>s</sub></i>(<i>t</i>)</span> em fase com <span class="math"><i>v<sub>s</sub></i>(<i>t</i>)</span> (operando no 1º quadrante quando <span class="math"><i>v<sub>s</sub></i> &gt; 0, <i>i<sub>s</sub></i> &gt; 0</span> e no 3º quadrante quando <span class="math"><i>v<sub>s</sub></i> &lt; 0, <i>i<sub>s</sub></i> &lt; 0</span> — daí o nome <strong>2 quadrantes</strong>!).
+      </p>
+    </div>
+
+    <!-- Diagrama SVG da Topologia 2 Quadrantes -->
+    <div class="fig-box">
+      <svg viewBox="0 0 820 250" width="100%" style="max-width:780px">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f3d68"/>
+          </marker>
+          <marker id="arrRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#c2410c"/>
+          </marker>
+        </defs>
+        <!-- Fonte CA -->
+        <circle cx="65" cy="130" r="24" fill="#eff6ff" stroke="#0f3d68" stroke-width="2"/>
+        <path d="M 51 130 Q 58 116, 65 130 T 79 130" fill="none" stroke="#0f3d68" stroke-width="2"/>
+        <text x="22" y="135" font-family="Cambria Math, serif" font-size="16" fill="#0f3d68"><i>v<sub>s</sub></i>(<i>t</i>)</text>
+        <line x1="65" y1="106" x2="65" y2="75" stroke="#1e293b" stroke-width="2"/>
+        <line x1="65" y1="75" x2="175" y2="75" stroke="#1e293b" stroke-width="2"/>
+        <line x1="85" y1="67" x2="125" y2="67" stroke="#c2410c" stroke-width="2" marker-end="url(#arrRed)"/>
+        <text x="95" y="60" font-family="Cambria Math, serif" font-size="15" fill="#c2410c"><i>i<sub>s</sub></i>(<i>t</i>)</text>
+
+        <line x1="65" y1="154" x2="65" y2="185" stroke="#1e293b" stroke-width="2"/>
+        <line x1="65" y1="185" x2="245" y2="185" stroke="#1e293b" stroke-width="2"/>
+
+        <!-- Ponte de Diodos -->
+        <line x1="175" y1="35" x2="175" y2="215" stroke="#1e293b" stroke-width="2"/>
+        <line x1="245" y1="35" x2="245" y2="215" stroke="#1e293b" stroke-width="2"/>
+        <circle cx="175" cy="75" r="3.5" fill="#1e293b"/>
+        <circle cx="245" cy="185" r="3.5" fill="#1e293b"/>
+        <!-- D1 -->
+        <polygon points="175,46 166,62 184,62" fill="#fff" stroke="#0f3d68" stroke-width="2"/>
+        <line x1="166" y1="46" x2="184" y2="46" stroke="#0f3d68" stroke-width="2"/>
+        <text x="148" y="58" font-size="12" fill="#475569">D1</text>
+        <!-- D4 -->
+        <polygon points="175,193 166,209 184,209" fill="#fff" stroke="#0f3d68" stroke-width="2"/>
+        <line x1="166" y1="193" x2="184" y2="193" stroke="#0f3d68" stroke-width="2"/>
+        <text x="148" y="206" font-size="12" fill="#475569">D4</text>
+        <!-- D3 -->
+        <polygon points="245,46 236,62 254,62" fill="#fff" stroke="#0f3d68" stroke-width="2"/>
+        <line x1="236" y1="46" x2="254" y2="46" stroke="#0f3d68" stroke-width="2"/>
+        <text x="257" y="58" font-size="12" fill="#475569">D3</text>
+        <!-- D2 -->
+        <polygon points="245,193 236,209 254,209" fill="#fff" stroke="#0f3d68" stroke-width="2"/>
+        <line x1="236" y1="193" x2="254" y2="193" stroke="#0f3d68" stroke-width="2"/>
+        <text x="257" y="206" font-size="12" fill="#475569">D2</text>
+
+        <!-- Barramento retificado -->
+        <line x1="175" y1="35" x2="310" y2="35" stroke="#1e293b" stroke-width="2"/>
+        <line x1="175" y1="215" x2="730" y2="215" stroke="#1e293b" stroke-width="2"/>
+        <text x="278" y="132" font-family="Cambria Math, serif" font-size="15" fill="#0f3d68">|<i>v<sub>s</sub></i>(<i>t</i>)|</text>
+        <text x="285" y="53" font-size="14" fill="#0f3d68">+</text>
+        <text x="285" y="208" font-size="14" fill="#0f3d68">&minus;</text>
+
+        <!-- rL + Ld -->
+        <polyline points="310,35 320,35 325,27 333,43 341,27 349,43 357,27 362,35 375,35" fill="none" stroke="#0f3d68" stroke-width="2"/>
+        <text x="333" y="20" font-family="Cambria Math, serif" font-size="14" fill="#0f3d68"><i>r<sub>L</sub></i></text>
+        <path d="M 375 35 C 380 20, 392 20, 397 35 C 402 20, 414 20, 419 35 C 424 20, 436 20, 441 35 C 446 20, 458 20, 463 35" fill="none" stroke="#0f3d68" stroke-width="2"/>
+        <text x="410" y="18" font-family="Cambria Math, serif" font-size="15" fill="#0f3d68"><i>L<sub>d</sub></i></text>
+        <line x1="385" y1="52" x2="445" y2="52" stroke="#c2410c" stroke-width="2" marker-end="url(#arrRed)"/>
+        <text x="398" y="69" font-family="Cambria Math, serif" font-size="15" fill="#c2410c"><i>i<sub>L</sub></i> = |<i>i<sub>s</sub></i>|</text>
+
+        <line x1="463" y1="35" x2="545" y2="35" stroke="#1e293b" stroke-width="2"/>
+        <circle cx="515" cy="35" r="3.5" fill="#1e293b"/>
+
+        <!-- Chave IGBT q(t) -->
+        <line x1="515" y1="35" x2="515" y2="105" stroke="#1e293b" stroke-width="2"/>
+        <line x1="500" y1="105" x2="500" y2="145" stroke="#0f3d68" stroke-width="2.5"/>
+        <line x1="493" y1="108" x2="493" y2="142" stroke="#0f3d68" stroke-width="2"/>
+        <line x1="475" y1="125" x2="493" y2="125" stroke="#c2410c" stroke-width="2"/>
+        <line x1="500" y1="113" x2="515" y2="105" stroke="#0f3d68" stroke-width="2"/>
+        <line x1="500" y1="137" x2="515" y2="145" stroke="#0f3d68" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="515" y1="145" x2="515" y2="215" stroke="#1e293b" stroke-width="2"/>
+        <circle cx="515" cy="215" r="3.5" fill="#1e293b"/>
+        <text x="450" y="130" font-family="Cambria Math, serif" font-size="15" fill="#c2410c"><i>q</i>(<i>t</i>)</text>
+
+        <!-- Diodo Boost Dd -->
+        <polygon points="585,35 568,25 568,45" fill="#fff" stroke="#0f3d68" stroke-width="2"/>
+        <line x1="585" y1="25" x2="585" y2="45" stroke="#0f3d68" stroke-width="2"/>
+        <line x1="545" y1="35" x2="568" y2="35" stroke="#1e293b" stroke-width="2"/>
+        <line x1="585" y1="35" x2="730" y2="35" stroke="#1e293b" stroke-width="2"/>
+        <line x1="595" y1="20" x2="625" y2="20" stroke="#0f3d68" stroke-width="1.8" marker-end="url(#arr)"/>
+        <text x="598" y="14" font-family="Cambria Math, serif" font-size="14" fill="#0f3d68"><i>i<sub>d</sub></i>(<i>t</i>)</text>
+
+        <!-- Capacitor Cd -->
+        <circle cx="650" cy="35" r="3.5" fill="#1e293b"/>
+        <circle cx="650" cy="215" r="3.5" fill="#1e293b"/>
+        <line x1="650" y1="35" x2="650" y2="118" stroke="#1e293b" stroke-width="2"/>
+        <line x1="634" y1="118" x2="666" y2="118" stroke="#0f3d68" stroke-width="2.5"/>
+        <line x1="634" y1="128" x2="666" y2="128" stroke="#0f3d68" stroke-width="2.5"/>
+        <line x1="650" y1="128" x2="650" y2="215" stroke="#1e293b" stroke-width="2"/>
+        <text x="612" y="128" font-family="Cambria Math, serif" font-size="15" fill="#0f3d68"><i>C<sub>d</sub></i></text>
+
+        <!-- Carga Ro -->
+        <polyline points="730,35 730,92 738,97 722,107 738,117 722,127 738,137 722,147 730,152 730,215" fill="none" stroke="#0f3d68" stroke-width="2"/>
+        <text x="745" y="128" font-family="Cambria Math, serif" font-size="15" fill="#0f3d68"><i>R<sub>o</sub></i></text>
+        <text x="778" y="128" font-family="Cambria Math, serif" font-size="16" fill="#0f3d68"><i>V<sub>d</sub></i></text>
+        <text x="778" y="55" font-size="15" fill="#0f3d68">+</text>
+        <text x="778" y="208" font-size="15" fill="#0f3d68">&minus;</text>
+      </svg>
+      <div class="fig-caption"><strong>Figura 1.1:</strong> Topologia do Retificador PFC Monofásico de 2 Quadrantes (Ponte de diodos + Conversor Boost na saída), conforme Capítulo IX (Slide 3) do Prof. Ricardo Lúcio.</div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO 2 -->
+    <!-- ===================================================================== -->
+    <h2 id="sec2"><span class="sec-badge">QUESITO 1</span> Dedução Passo a Passo e Projeto do Estágio de Potência</h2>
+
+    <h3>2.1. Grandezas Elétricas Básicas da Rede e da Carga</h3>
+    <p>
+      Admitindo-se a tensão da rede elétrica puramente senoidal (<strong>Cap. VIII, Slide 15</strong>), expressa por <span class="math"><i>v<sub>s</sub></i>(<i>t</i>) = &radic;2 <i>V<sub>s</sub></i> sin(&omega;<sub><i>s</i></sub><i>t</i>) = <span class="hat"><i>V</i></span><sub><i>s</i></sub> sin(&omega;<sub><i>s</i></sub><i>t</i>)</span>, determinam-se inicialmente o valor de pico da tensão de entrada e a frequência angular fundamental:
+    </p>
+    <div class="eq-box">
+      <div class="eq-content">
+        <span><span class="hat"><i>V</i></span><sub><i>s</i></sub> = &radic;2 &middot; <i>V<sub>s</sub></i> = &radic;2 &middot; 110 = <strong>155,5635 V</strong> &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; &omega;<sub><i>s</i></sub> = 2&pi;<i>f<sub>i</sub></i> = 2&pi; &middot; 60 = <strong>376,9911 rad/s</strong></span>
+      </div>
+      <span class="eq-num">(Eq. 2.1)</span>
+    </div>
+
+    <p>
+      Antes de prosseguir, verificamos a <strong>restrição fundamental de controlabilidade do conversor Boost</strong> (<strong>Cap. IX, Slide 4</strong>). Aplicando a Lei de Kirchhoff das Tensões (LKT) na malha do indutor (desprezando quedas resistivas para análise ideal):
+    </p>
+    <ul>
+      <li>Quando a chave <span class="math"><i>q</i>(<i>t</i>) = 1</span> (IGBT conduzindo, diodo <span class="math"><i>D<sub>d</sub></i></span> bloqueado): <span class="math"><i>v<sub>L</sub></i>(<i>t</i>) = |<i>v<sub>s</sub></i>(<i>t</i>)| &ge; 0 &rArr; <i>di<sub>L</sub></i>/<i>dt</i> &ge; 0</span> (a corrente cresce).</li>
+      <li>Quando a chave <span class="math"><i>q</i>(<i>t</i>) = 0</span> (IGBT aberto, diodo <span class="math"><i>D<sub>d</sub></i></span> conduzindo): <span class="math"><i>v<sub>L</sub></i>(<i>t</i>) = |<i>v<sub>s</sub></i>(<i>t</i>)| &minus; <i>V<sub>d</sub></i></span>. Para que o controlador consiga <strong>reduzir</strong> a corrente em qualquer instante do ciclo (inclusive no pico <span class="math">|<i>v<sub>s</sub></i>| = <span class="hat"><i>V</i></span><sub><i>s</i></sub></span>), é obrigatório que <span class="math"><i>v<sub>L</sub></i>(<i>t</i>) &lt; 0</span> na abertura da chave, o que exige:</li>
+    </ul>
+    <div class="eq-box">
+      <div class="eq-content">
+        <span>|<i>v<sub>s</sub></i>(<i>t</i>)|<sub>max</sub> &minus; <i>V<sub>d</sub></i> &lt; 0 &nbsp;&rArr;&nbsp; <strong><i>V<sub>d</sub></i> &gt; <span class="hat"><i>V</i></span><sub><i>s</i></sub></strong> &nbsp;&rArr;&nbsp; 350 V &gt; 155,56 V &nbsp;(&#10003; Condição satisfeita!)</span>
+      </div>
+      <span class="eq-num">(Eq. 2.2)</span>
+    </div>
+
+    <p>Para a potência nominal de saída <span class="math"><i>P<sub>o</sub></i> = 1700 W</span> sob tensão contínua <span class="math"><i>V<sub>d</sub></i> = 350 V</span>, a corrente média na carga <span class="math"><i>I<sub>o</sub></i></span> e a resistência equivalente de carga <span class="math"><i>R<sub>o</sub></i></span> resultam de <span class="math"><i>P<sub>o</sub></i> = <i>V<sub>d</sub> I<sub>o</sub></i> = <i>V<sub>d</sub></i><sup>2</sup> / <i>R<sub>o</sub></i></span>:</p>
+    <div class="eq-box result">
+      <div class="eq-content">
+        <span><i>I<sub>o</sub></i> = <span class="frac"><span class="num"><i>P<sub>o</sub></i></span><span class="den"><i>V<sub>d</sub></i></span></span> = <span class="frac"><span class="num">1700</span><span class="den">350</span></span> = <strong>4,8571 A</strong> &nbsp;&nbsp;&nbsp;&nbsp;e&nbsp;&nbsp;&nbsp;&nbsp; <i>R<sub>o</sub></i> = <span class="frac"><span class="num"><i>V<sub>d</sub></i><sup>2</sup></span><span class="den"><i>P<sub>o</sub></i></span></span> = <span class="frac"><span class="num">350<sup>2</sup></span><span class="den">1700</span></span> = <strong>72,0588 &Omega;</strong></span>
+      </div>
+      <span class="eq-num">(Eq. 2.3)</span>
+    </div>
+
+    <h3>2.2. Dedução da Razão Cíclica Instantânea <i>d</i>(<i>t</i>) pelo Balanço Volt-Segundo</h3>
+    <div class="step-card">
+      <div class="step-header"><span class="step-num">Dedução 1</span> Partindo de <i>v<sub>L</sub></i> = <i>L<sub>d</sub></i> (<i>di<sub>L</sub></i> / <i>dt</i>) até a equação de <i>d</i>(<i>t</i>) e <i>d<sub>min</sub></i></div>
+      <p>
+        Como a frequência de chaveamento (<span class="math"><i>f<sub>sw</sub></i> = 20 kHz</span>, período <span class="math"><i>T<sub>s</sub></i> = 50 &mu;s</span>) é mais de 330 vezes superior à frequência da rede (<span class="math">60 Hz</span>, período <span class="math">16,67 ms</span>), podemos considerar <span class="math">|<i>v<sub>s</sub></i>(<i>t</i>)|</span> praticamente constante ao longo de um único período de chaveamento <span class="math"><i>T<sub>s</sub></i></span>. Pela equação constitutiva do indutor (<strong>Cap. VIII, Slide 12</strong>):
+      </p>
+      <div class="eq-box">
+        <div class="eq-content">
+          <span><i>v<sub>L</sub></i>(<i>t</i>) = <i>L<sub>d</sub></i> <span class="frac"><span class="num"><i>di<sub>L</sub></i>(<i>t</i>)</span><span class="den"><i>dt</i></span></span> &nbsp;&rArr;&nbsp; <span class="frac"><span class="num">1</span><span class="den"><i>L<sub>d</sub></i></span></span> <span class="int-wrap"><span class="int-sym">&int;</span><span class="int-lims"><span><i>t</i> + <i>T<sub>s</sub></i></span><span><i>t</i></span></span></span> <i>v<sub>L</sub></i>(&tau;) <i>d&tau;</i> = <i>i<sub>L</sub></i>(<i>t</i> + <i>T<sub>s</sub></i>) &minus; <i>i<sub>L</sub></i>(<i>t</i>) &cong; 0</span>
+        </div>
+        <span class="eq-num">(Eq. 2.4)</span>
+      </div>
+      <p>
+        Dividindo a integral nas duas subetapas do período <span class="math"><i>T<sub>s</sub></i></span> — chave fechada durante <span class="math"><i>t<sub>on</sub></i> = <i>d</i>(<i>t</i>)<i>T<sub>s</sub></i></span> (onde <span class="math"><i>v<sub>L</sub></i> = |<i>v<sub>s</sub></i>(<i>t</i>)|</span>) e chave aberta durante <span class="math"><i>t<sub>off</sub></i> = [1 &minus; <i>d</i>(<i>t</i>)]<i>T<sub>s</sub></i></span> (onde <span class="math"><i>v<sub>L</sub></i> = |<i>v<sub>s</sub></i>(<i>t</i>)| &minus; <i>V<sub>d</sub></i></span>):
+      </p>
+      <div class="eq-box">
+        <div class="eq-content">
+          <span>|<i>v<sub>s</sub></i>(<i>t</i>)| &middot; <i>d</i>(<i>t</i>)<i>T<sub>s</sub></i> + [|<i>v<sub>s</sub></i>(<i>t</i>)| &minus; <i>V<sub>d</sub></i>] &middot; [1 &minus; <i>d</i>(<i>t</i>)]<i>T<sub>s</sub></i> = 0</span>
+        </div>
+        <span class="eq-num">(Eq. 2.5)</span>
+      </div>
+      <p>Dividindo ambos os lados por <span class="math"><i>T<sub>s</sub></i></span> e expandindo os termos algébricos passo a passo:</p>
+      <div class="eq-box">
+        <div class="eq-content">
+          <span>|<i>v<sub>s</sub></i>(<i>t</i>)|<i>d</i>(<i>t</i>) + |<i>v<sub>s</sub></i>(<i>t</i>)| &minus; |<i>v<sub>s</sub></i>(<i>t</i>)|<i>d</i>(<i>t</i>) &minus; <i>V<sub>d</sub></i>[1 &minus; <i>d</i>(<i>t</i>)] = 0 &nbsp;&rArr;&nbsp; |<i>v<sub>s</sub></i>(<i>t</i>)| = <i>V<sub>d</sub></i>[1 &minus; <i>d</i>(<i>t</i>)]</span>
+        </div>
+        <span class="eq-num">(Eq. 2.6)</span>
+      </div>
+      <p>Isolando a relação de ganho estático instantâneo e a razão cíclica <span class="math"><i>d</i>(<i>t</i>)</span> (<strong>Cap. IX, Slide 5</strong>):</p>
+      <div class="eq-box">
+        <div class="eq-content">
+          <span><span class="frac"><span class="num"><i>V<sub>d</sub></i></span><span class="den">|<i>v<sub>s</sub></i>(<i>t</i>)|</span></span> = <span class="frac"><span class="num">1</span><span class="den">1 &minus; <i>d</i>(<i>t</i>)</span></span> &nbsp;&rArr;&nbsp; 1 &minus; <i>d</i>(<i>t</i>) = <span class="frac"><span class="num"><span class="hat"><i>V</i></span><sub><i>s</i></sub> |sin(&omega;<sub><i>s</i></sub><i>t</i>)|</span><span class="den"><i>V<sub>d</sub></i></span></span> &nbsp;&rArr;&nbsp; <strong><i>d</i>(<i>t</i>) = 1 &minus; <span class="frac"><span class="num"><span class="hat"><i>V</i></span><sub><i>s</i></sub> |sin(&omega;<sub><i>s</i></sub><i>t</i>)|</span><span class="den"><i>V<sub>d</sub></i></span></span></strong></span>
+        </div>
+        <span class="eq-num">(Eq. 2.7)</span>
+      </div>
+      <p>
+        Observe que <span class="math"><i>d</i>(<i>t</i>)</span> é máxima (<span class="math"><i>d</i> = 1</span>) nos cruzamentos por zero da rede (<span class="math">sin(&omega;<sub><i>s</i></sub><i>t</i>) = 0</span>) e atinge seu <strong>valor mínimo <span class="math"><i>d<sub>min</sub></i></span></strong> exatamente no pico da tensão da rede (<span class="math">|sin(&omega;<sub><i>s</i></sub><i>t</i>)| = 1</span>):
+      </p>
+      <div class="eq-box result">
+        <div class="eq-content">
+          <span><i>d<sub>min</sub></i> = 1 &minus; <span class="frac"><span class="num"><span class="hat"><i>V</i></span><sub><i>s</i></sub></span><span class="den"><i>V<sub>d</sub></i></span></span> = 1 &minus; <span class="frac"><span class="num">155,5635</span><span class="den">350</span></span> = 1 &minus; 0,4445 = <strong>0,5555</strong></span>
+        </div>
+        <span class="eq-num">(Eq. 2.8)</span>
+      </div>
+    </div>
+
+    <h3>2.3. Dedução da Corrente de Saída do Diodo <i>i<sub>d</sub></i>(<i>t</i>) e da Corrente Máxima no Indutor <span class="hat"><i>I</i></span><sub><i>L</i></sub></h3>
+    <div class="step-card">
+      <div class="step-header"><span class="step-num">Dedução 2</span> Decomposição CC + 2º Harmônico e Cálculo de <span class="hat"><i>I</i></span><sub><i>L</i></sub> (Cap. IX, Slides 6, 7 e 10)</div>
+      <p>
+        Para que a corrente de entrada <span class="math"><i>i<sub>s</sub></i>(<i>t</i>)</span> seja senoidal e em fase com <span class="math"><i>v<sub>s</sub></i>(<i>t</i>)</span>, o valor médio local (livre do <em>ripple</em> de chaveamento) da corrente no indutor deve ser <span class="math"><span class="bar"><i>i</i></span><sub><i>L</i></sub>(<i>t</i>) = <span class="hat"><i>I</i></span><sub><i>L</i></sub> |sin(&omega;<sub><i>s</i></sub><i>t</i>)|</span>. Como o diodo Boost <span class="math"><i>D<sub>d</sub></i></span> só conduz durante o intervalo em que a chave está aberta, isto é, na fração <span class="math">[1 &minus; <i>d</i>(<i>t</i>)]</span> do período <span class="math"><i>T<sub>s</sub></i></span>, o valor médio local da corrente <span class="math"><span class="bar"><i>i</i></span><sub><i>d</i></sub>(<i>t</i>)</span> entregue ao par capacitor-carga é:
+      </p>
+      <div class="eq-box">
+        <div class="eq-content">
+          <span><span class="bar"><i>i</i></span><sub><i>d</i></sub>(<i>t</i>) = [1 &minus; <i>d</i>(<i>t</i>)] &middot; <span class="bar"><i>i</i></span><sub><i>L</i></sub>(<i>t</i>)</span>
+        </div>
+        <span class="eq-num">(Eq. 2.9)</span>
+      </div>
+      <p>Substituindo <span class="math">[1 &minus; <i>d</i>(<i>t</i>)]</span> obtido na Eq. (2.7) e <span class="math"><span class="bar"><i>i</i></span><sub><i>L</i></sub>(<i>t</i>) = <span class="hat"><i>I</i></span><sub><i>L</i></sub> |sin(&omega;<sub><i>s</i></sub><i>t</i>)|</span>:</p>
+      <div class="eq-box">
+        <div class="eq-content">
+          <span><span class="bar"><i>i</i></span><sub><i>d</i></sub>(<i>t</i>) = <span class="frac"><span class="num"><span class="hat"><i>V</i></span><sub><i>s</i></sub></span><span class="den"><i>V<sub>d</sub></i></span></span> |sin(&omega;<sub><i>s</i></sub><i>t</i>)| &middot; <span class="hat"><i>I</i></span><sub><i>L</i></sub> |sin(&omega;<sub><i>s</i></sub><i>t</i>)| = <span class="frac"><span class="num"><span class="hat"><i>V</i></span><sub><i>s</i></sub> <span class="hat"><i>I</i></span><sub><i>L</i></sub></span><span class="den"><i>V<sub>d</sub></i></span></span> sin<sup>2</sup>(&omega;<sub><i>s</i></sub><i>t</i>)</span>
+        </div>
+        <span class="eq-num">(Eq. 2.10)</span>
+      </div>
+      <p>
+        Aplicando a identidade trigonométrica do cosseno do arco duplo, <span class="math">cos(2&theta;) = 1 &minus; 2 sin<sup>2</sup>(&theta;) &rArr; sin<sup>2</sup>(&omega;<sub><i>s</i></sub><i>t</i>) = <span class="frac"><span class="num">1</span><span class="den">2</span></span> &minus; <span class="frac"><span class="num">1</span><span class="den">2</span></span> cos(2&omega;<sub><i>s</i></sub><i>t</i>)</span>:
+      </p>
+      <div class="eq-box">
+        <div class="eq-content">
+          <span><span class="bar"><i>i</i></span><sub><i>d</i></sub>(<i>t</i>) = <span class="frac"><span class="num">1</span><span class="den">2</span></span> <span class="frac"><span class="num"><span class="hat"><i>V</i></span><sub><i>s</i></sub> <span class="hat"><i>I</i></span><sub><i>L</i></sub></span><span class="den"><i>V<sub>d</sub></i></span></span> &minus; <span class="frac"><span class="num">1</span><span class="den">2</span></span> <span class="frac"><span class="num"><span class="hat"><i>V</i></span><sub><i>s</i></sub> <span class="hat"><i>I</i></span><sub><i>L</i></sub></span><span class="den"><i>V<sub>d</sub></i></span></span> cos(2&omega;<sub><i>s</i></sub><i>t</i>)</span>
+        </div>
+        <span class="eq-num">(Eq. 2.11)</span>
+      </div>
+      <p>
+        Pela Lei de Kirchhoff das Correntes (LKC) no nó de saída, <span class="math"><span class="bar"><i>i</i></span><sub><i>d</i></sub>(<i>t</i>) = <i>I<sub>o</sub></i> + <i>i<sub>C</sub></i>(<i>t</i>)</span>. Para que a tensão média do capacitor permaneça constante em regime permanente, a corrente média no capacitor deve ser nula (<span class="math">&langle;<i>i<sub>C</sub></i>(<i>t</i>)&rangle; = 0</span>). Assim, <strong>toda a parcela contínua (CC) de <span class="math"><span class="bar"><i>i</i></span><sub><i>d</i></sub>(<i>t</i>)</span> deve igualar a corrente de carga <span class="math"><i>I<sub>o</sub></i></span></strong>, enquanto a parcela oscilante de frequência <span class="math">2&omega;<sub><i>s</i></sub> = 120 Hz</span> circula pelo capacitor:
+      </p>
+      <div class="eq-box result">
+        <div class="eq-content">
+          <span><i>I<sub>o</sub></i> = <span class="frac"><span class="num">1</span><span class="den">2</span></span> <span class="frac"><span class="num"><span class="hat"><i>V</i></span><sub><i>s</i></sub> <span class="hat"><i>I</i></span><sub><i>L</i></sub></span><span class="den"><i>V<sub>d</sub></i></span></span> &nbsp;&rArr;&nbsp; <span class="hat"><i>I</i></span><sub><i>L</i></sub> = <span class="frac"><span class="num">2 <i>V<sub>d</sub></i> <i>I<sub>o</sub></i></span><span class="den"><span class="hat"><i>V</i></span><sub><i>s</i></sub></span></span> = <span class="frac"><span class="num">2 &middot; 350 &middot; 4,8571</span><span class="den">155,5635</span></span> = <strong>21,8560 A</strong></span>
+        </div>
+        <span class="eq-num">(Eq. 2.12)</span>
+      </div>
+      <p style="margin-bottom:0; font-size:0.93rem; color:var(--muted)">
+        <em>Nota de verificação por conservação de potência (perdas nulas):</em> <span class="math"><i>P<sub>in</sub></i> = <i>V<sub>s</sub> I<sub>s(rms)</sub></i> = (<span class="hat"><i>V</i></span><sub><i>s</i></sub>/&radic;2)(<span class="hat"><i>I</i></span><sub><i>L</i></sub>/&radic;2) = <span class="hat"><i>V</i></span><sub><i>s</i></sub><span class="hat"><i>I</i></span><sub><i>L</i></sub>/2 = <i>P<sub>o</sub></i> = <i>V<sub>d</sub>I<sub>o</sub></i></span>, confirmando exatamente a Eq. (2.12), com corrente eficaz na rede <span class="math"><i>I<sub>s(rms)</sub></i> = 1700 / 110 = 15,4545 A</span>.
+      </p>
+    </div>
+
+    <h3>2.4. Dedução e Cálculo da Indutância Mínima <i>L<sub>d(min)</sub></i></h3>
+    <div class="step-card">
+      <div class="step-header"><span class="step-num">Dedução 3</span> Ondulação de Alta Frequência na Corrente do Indutor (Cap. IX, Slides 10 e 19)</div>
+      <p>
+        Durante o intervalo em que o IGBT conduz (<span class="math">0 &le; &tau; &le; <i>d</i>(<i>t</i>)<i>T<sub>s</sub></i></span>), a tensão sobre o indutor (desprezando <span class="math"><i>r<sub>L</sub></i></span>) é constante e igual a <span class="math">|<i>v<sub>s</sub></i>(<i>t</i>)|</span>. Integrando <span class="math"><i>di<sub>L</sub></i> = (1/<i>L<sub>d</sub></i>)<i>v<sub>L</sub> dt</i></span> nesse subintervalo, a variação pico a pico da corrente de chaveamento <span class="math">&Delta;<i>i<sub>L</sub></i>(<i>t</i>)</span> vale:
+      </p>
+      <div class="eq-box">
+        <div class="eq-content">
+          <span>&Delta;<i>i<sub>L</sub></i>(<i>t</i>) = <span class="frac"><span class="num">|<i>v<sub>s</sub></i>(<i>t</i>)| &middot; &Delta;<i>t<sub>on</sub></i></span><span class="den"><i>L<sub>d</sub></i></span></span> = <span class="frac"><span class="num">|<i>v<sub>s</sub></i>(<i>t</i>)| &middot; <i>d</i>(<i>t</i>) &middot; <i>T<sub>s</sub></i></span><span class="den"><i>L<sub>d</sub></i></span></span></span>
+        </div>
+        <span class="eq-num">(Eq. 2.13)</span>
+      </div>
+      <p>
+        Segundo o procedimento adotado pelo Prof. Ricardo Lúcio (<strong>Cap. IX, Slides 10 e 19</strong>), avalia-se o <em>ripple</em> máximo no instante de pico da tensão da rede (<span class="math">|<i>v<sub>s</sub></i>(<i>t</i>)| = <span class="hat"><i>V</i></span><sub><i>s</i></sub></span>, onde <span class="math"><i>d</i>(<i>t</i>) = <i>d<sub>min</sub></i></span>):
+      </p>
+      <div class="eq-box">
+        <div class="eq-content">
+          <span>&Delta;<i>I<sub>L(max)</sub></i> = <span class="frac"><span class="num"><span class="hat"><i>V</i></span><sub><i>s</i></sub> &middot; <i>d<sub>min</sub></i> &middot; <i>T<sub>s</sub></i></span><span class="den"><i>L<sub>d</sub></i></span></span> &nbsp;&rArr;&nbsp; <strong><i>L<sub>d(min)</sub></i> = <span class="frac"><span class="num"><span class="hat"><i>V</i></span><sub><i>s</i></sub> &middot; <i>d<sub>min</sub></i> &middot; <i>T<sub>s</sub></i></span><span class="den">&Delta;<i>I<sub>L(max)</sub></i></span></span></strong></span>
+        </div>
+        <span class="eq-num">(Eq. 2.14)</span>
+      </div>
+      <p>
+        Pela tabela do <strong>PFC2</strong>, a ondulação máxima permitida é de <span class="math">1%</span> da corrente de pico <span class="math"><span class="hat"><i>I</i></span><sub><i>L</i></sub></span>:
+      </p>
+      <div class="eq-box">
+        <div class="eq-content">
+          <span>&Delta;<i>I<sub>L(max)</sub></i> = 1% &middot; <span class="hat"><i>I</i></span><sub><i>L</i></sub> = 0,01 &middot; 21,8560 = <strong>0,21856 A</strong> &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; <i>T<sub>s</sub></i> = <span class="frac"><span class="num">1</span><span class="den">20&thinsp;000</span></span> = <strong>50 &times; 10<sup>&minus;6</sup> s</strong></span>
+        </div>
+        <span class="eq-num">(Eq. 2.15)</span>
+      </div>
+      <p>Substituindo os valores na Eq. (2.14):</p>
+      <div class="eq-box result">
+        <div class="eq-content">
+          <span><i>L<sub>d(min)</sub></i> = <span class="frac"><span class="num">155,5635 &middot; 0,55553 &middot; 50 &times; 10<sup>&minus;6</sup></span><span class="den">0,21856</span></span> = 0,01977 H = <strong>19,77 mH</strong> &nbsp;(&cong; <strong>20 mH</strong> comercial)</span>
+        </div>
+        <span class="eq-num">(Eq. 2.16)</span>
+      </div>
+      <p style="margin-bottom:8px">
+        Seguindo exatamente a consideração prática do <strong>Slide 19 do Cap. IX</strong>, adota-se o valor comercial <span class="math"><strong><i>L<sub>adotado</sub></i> = 20 mH</strong></span> com resistência série intrínseca <span class="math"><strong><i>r<sub>L</sub></i> = 0,5 &Omega;</strong></span>. Verificando o <em>ripple</em> real obtido com <span class="math"><i>L<sub>adotado</sub></i> = 20 mH</span>:
+      </p>
+      <div class="eq-box" style="margin-bottom:0">
+        <div class="eq-content">
+          <span>&Delta;<i>I<sub>L,real</sub></i> = <span class="frac"><span class="num">155,5635 &middot; 0,55553 &middot; 50 &times; 10<sup>&minus;6</sup></span><span class="den">20 &times; 10<sup>&minus;3</sup></span></span> = 0,2161 A &nbsp;&rArr;&nbsp; <i>Ripple<sub>I</sub></i> = <span class="frac"><span class="num">0,2161</span><span class="den">21,8560</span></span> &middot; 100% = <strong>0,99% &lt; 1%</strong> &nbsp;(&#10003; Atende!)</span>
+        </div>
+        <span class="eq-num">(Eq. 2.16b)</span>
+      </div>
+    </div>
+
+    <h3>2.5. Dedução e Cálculo da Capacitância Mínima de Saída <i>C</i></h3>
+    <div class="step-card">
+      <div class="step-header"><span class="step-num">Dedução 4</span> Integração da Corrente de 2º Harmônico no Capacitor (Cap. IX, Slides 7–9 e 20)</div>
+      <p>
+        Conforme demonstrado na Eq. (2.11), a parcela alternada de 2º harmônico (<span class="math">2&omega;<sub><i>s</i></sub> = 120 Hz</span>) circula pelo capacitor de filtro CC:
+      </p>
+      <div class="eq-box">
+        <div class="eq-content">
+          <span><i>i<sub>C</sub></i>(<i>t</i>) = &minus;<span class="frac"><span class="num">1</span><span class="den">2</span></span> <span class="frac"><span class="num"><span class="hat"><i>V</i></span><sub><i>s</i></sub> <span class="hat"><i>I</i></span><sub><i>L</i></sub></span><span class="den"><i>V<sub>d</sub></i></span></span> cos(2&omega;<sub><i>s</i></sub><i>t</i>)</span>
+        </div>
+        <span class="eq-num">(Eq. 2.17)</span>
+      </div>
+      <p>
+        Partindo da relação constitutiva do capacitor <span class="math"><i>i<sub>C</sub></i>(<i>t</i>) = <i>C</i> (<i>d<span class="tilde">v</span><sub>C</sub></i> / <i>dt</i>)</span>, isolamos a ondulação de tensão <span class="math"><span class="tilde">v</span><sub><i>C</i></sub>(<i>t</i>)</span> integrando ambos os lados no tempo e fazendo a mudança de diferencial <span class="math"><i>dt</i> = <i>d</i>(&omega;<sub><i>s</i></sub><i>t</i>) / &omega;<sub><i>s</i></sub></span> (exatamente como no <strong>Slide 8 do Cap. IX</strong>):
+      </p>
+      <div class="eq-box">
+        <div class="eq-content">
+          <span><span class="tilde"><i>v</i></span><sub><i>C</i></sub>(<i>t</i>) = <span class="frac"><span class="num">1</span><span class="den"><i>C</i></span></span> <span class="int-sym">&int;</span> <i>i<sub>C</sub></i>(<i>t</i>) <i>dt</i> = &minus;<span class="frac"><span class="num">1</span><span class="den">2&omega;<sub><i>s</i></sub><i>C</i></span></span> <span class="frac"><span class="num"><span class="hat"><i>V</i></span><sub><i>s</i></sub> <span class="hat"><i>I</i></span><sub><i>L</i></sub></span><span class="den"><i>V<sub>d</sub></i></span></span> <span class="int-sym">&int;</span> cos(2&omega;<sub><i>s</i></sub><i>t</i>) <i>d</i>(&omega;<sub><i>s</i></sub><i>t</i>)</span>
+        </div>
+        <span class="eq-num">(Eq. 2.18)</span>
+      </div>
+      <p>Como <span class="math">&int; cos(2<i>u</i>) <i>du</i> = <span class="frac"><span class="num">1</span><span class="den">2</span></span> sin(2<i>u</i>)</span>, obtemos a expressão temporal da ondulação de tensão na saída:</p>
+      <div class="eq-box">
+        <div class="eq-content">
+          <span><span class="tilde"><i>v</i></span><sub><i>C</i></sub>(<i>t</i>) = &minus;<span class="frac"><span class="num"><span class="hat"><i>V</i></span><sub><i>s</i></sub> <span class="hat"><i>I</i></span><sub><i>L</i></sub></span><span class="den">4&omega;<sub><i>s</i></sub> <i>C</i> <i>V<sub>d</sub></i></span></span> sin(2&omega;<sub><i>s</i></sub><i>t</i>)</span>
+        </div>
+        <span class="eq-num">(Eq. 2.19)</span>
+      </div>
+      <p>Tomando a amplitude máxima dessa ondulação (<span class="math">|sin(2&omega;<sub><i>s</i></sub><i>t</i>)|<sub>max</sub> = 1</span>) e isolando <span class="math"><i>C</i></span>:</p>
+      <div class="eq-box">
+        <div class="eq-content">
+          <span>&Delta;<i>v<sub>C(max)</sub></i> = <span class="tilde"><i>v</i></span><sub><i>C(max)</i></sub> = <span class="frac"><span class="num"><span class="hat"><i>V</i></span><sub><i>s</i></sub> <span class="hat"><i>I</i></span><sub><i>L</i></sub></span><span class="den">4&omega;<sub><i>s</i></sub> <i>C</i> <i>V<sub>d</sub></i></span></span> &nbsp;&rArr;&nbsp; <strong><i>C<sub>min</sub></i> = <span class="frac"><span class="num"><span class="hat"><i>V</i></span><sub><i>s</i></sub> <span class="hat"><i>I</i></span><sub><i>L</i></sub></span><span class="den">4&omega;<sub><i>s</i></sub> &Delta;<i>v<sub>C(max)</sub></i> <i>V<sub>d</sub></i></span></span></strong></span>
+        </div>
+        <span class="eq-num">(Eq. 2.20)</span>
+      </div>
+      <p>
+        Aplicando o critério idêntico ao <strong>Slide 20 do Cap. IX</strong>, onde o percentual especificado representa a amplitude máxima <span class="math">&Delta;<i>v<sub>C(max)</sub></i> = 5% &middot; <i>V<sub>d</sub></i> = 0,05 &middot; 350 = <strong>17,5 V</strong></span> (isto é, <span class="math"><i>V<sub>o</sub></i></span> oscila entre <span class="math">332,5 V</span> e <span class="math">367,5 V</span>):
+      </p>
+      <div class="eq-box result">
+        <div class="eq-content">
+          <span><i>C<sub>min</sub></i> = <span class="frac"><span class="num">155,5635 &middot; 21,8560</span><span class="den">4 &middot; 376,9911 &middot; 17,5 &middot; 350</span></span> = <span class="frac"><span class="num">3400</span><span class="den">9&thinsp;236&thinsp;282,4</span></span> = <strong>368,11 &mu;F</strong></span>
+        </div>
+        <span class="eq-num">(Eq. 2.21)</span>
+      </div>
+      <p style="margin-bottom:8px">
+        <strong>Adoção comercial <span class="math"><i>C<sub>adotado</sub></i> = 800 &mu;F</span> e Verificação do <em>Ripple</em>:</strong> Note que <span class="math">&Delta;<i>v<sub>C(max)</sub></i> = 17,5 V</span> na Eq. (2.20) representa a amplitude de pico da senoide de 120 Hz (pico a pico de <span class="math">35 V</span>). Para garantir que mesmo a variação <strong>pico a pico</strong> medida entre cursores no SimView (<span class="math">(<i>V<sub>max</sub></i> &minus; <i>V<sub>min</sub></i>)/<i>V<sub>d</sub></i></span>) fique abaixo de <span class="math">5%</span> (<span class="math"><i>C<sub>min,pp</sub></i> = 736,23 &mu;F</span>), adota-se comercialmente <span class="math"><strong><i>C<sub>adotado</sub></i> = 800 &mu;F</strong></span>:
+      </p>
+      <div class="eq-box" style="margin-bottom:0">
+        <div class="eq-content">
+          <span>&Delta;<i>V<sub>C,real(pico)</sub></i> = <span class="frac"><span class="num">155,5635 &middot; 21,8560</span><span class="den">4 &middot; 376,9911 &middot; 800 &times; 10<sup>&minus;6</sup> &middot; 350</span></span> = <strong>8,05 V</strong> (2,30%) &nbsp;&rArr;&nbsp; <i>Ripple<sub>V(pp)</sub></i> = <span class="frac"><span class="num">2 &middot; 8,05</span><span class="den">350</span></span> &middot; 100% = <strong>4,60% &lt; 5%</strong> &nbsp;(&#10003; Atende!)</span>
+        </div>
+        <span class="eq-num">(Eq. 2.21b)</span>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO 3 -->
+    <!-- ===================================================================== -->
+    <h2 id="sec3"><span class="sec-badge">QUESITO 2</span> Equacionamento e Teste em Malha Aberta</h2>
+    <p>
+      O <strong>Quesito 2</strong> solicita implementar a simulação do retificador PFC selecionado e realizar os <strong>testes de malha aberta</strong> para comprovar seu funcionamento antes de fechar as malhas com os controladores PI.
+    </p>
+    <div class="callout teach">
+      <span class="callout-title">🔧 Como fazer o Teste de Malha Aberta no PSIM (Passo a Passo)</span>
+      <p style="margin-top:4px">
+        Em malha aberta, desconectamos os dois blocos <code class="param">PI</code> e aplicamos diretamente na entrada <code class="param">+</code> do comparador PWM a lei teórica da razão cíclica deduzida na Eq. (2.7):
+      </p>
+      <div class="eq-box" style="margin:10px 0">
+        <div class="eq-content">
+          <span><i>v<sub>mod,aberta</sub></i>(<i>t</i>) = <i>d</i>(<i>t</i>) = 1 &minus; <span class="frac"><span class="num">|<i>v<sub>s</sub></i>(<i>t</i>)|</span><span class="den">350</span></span></span>
+        </div>
+        <span class="eq-num">(Eq. 3.1)</span>
+      </div>
+      <p style="margin-bottom:0">
+        Alternativamente, para um teste CC simples de elevação do estágio Boost em malha aberta, aplica-se uma tensão contínua constante <span class="math"><i>D</i></span> (por exemplo, <span class="math"><i>D</i> = <i>d<sub>min</sub></i> = 0,5555</span> ou <span class="math"><i>D</i> &cong; 0,60</span>) comparada à onda triangular de <span class="math">0</span> a <span class="math">1 V</span> (<span class="math">20 kHz</span>), comprovando que o conversor eleva a tensão retificada de entrada (<span class="math"><span class="hat"><i>V</i></span><sub><i>s</i></sub> = 155,56 V</span>) para a faixa de <span class="math">350 V</span> na carga <span class="math"><i>R<sub>o</sub></i> = 72,06 &Omega;</span>, embora ainda com distorção na corrente de entrada por não haver controle ativo de corrente em malha fechada.
+      </p>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO 4 -->
+    <!-- ===================================================================== -->
+    <h2 id="sec4"><span class="sec-badge">QUESITO 3</span> Dedução Passo a Passo dos Controladores PI (Grupo 8)</h2>
+
+    <p>
+      No sistema de controle em cascata do retificador PFC (<strong>Cap. IX, Slides 11 a 17</strong>), existem duas malhas aninhadas com escalas de tempo bem distintas:
+    </p>
+    <ol>
+      <li><strong>Malha Interna de Corrente (Rápida):</strong> Compara a corrente medida no indutor <span class="math"><i>i<sub>L</sub></i>(<i>t</i>)</span> com a referência senoidal retificada <span class="math"><i>i<sub>L</sub><sup>*</sup></i>(<i>t</i>) = <span class="hat"><i>I</i></span><sub><i>L</i></sub><sup>*</sup> |sin(&omega;<sub><i>s</i></sub><i>t</i>)|</span> e comanda o modulador PWM. Para o <strong>Grupo 8</strong>, deve ser projetada pelo critério <strong>PI-CPO (Cancelamento de Polos com Ajuste Fino)</strong>.</li>
+      <li><strong>Malha Externa de Tensão (Lenta):</strong> Compara a tensão do barramento CC <span class="math"><i>v<sub>o</sub></i>(<i>t</i>)</span> com a referência <span class="math"><i>V<sub>o</sub><sup>*</sup></i> = 350 V</span> e define a amplitude de pico <span class="math"><span class="hat"><i>I</i></span><sub><i>L</i></sub><sup>*</sup></span> solicitada da rede. Para o <strong>Grupo 8</strong>, deve ser projetada pelo critério <strong>PI-CP (Cancelamento de Polos)</strong>.</li>
+    </ol>
+
+    <!-- Diagrama SVG da Estrutura de Controle em Cascata -->
+    <div class="fig-box">
+      <svg viewBox="0 0 880 185" width="100%" style="max-width:850px">
+        <!-- Vref -->
+        <text x="12" y="74" font-family="Cambria Math, serif" font-size="16" fill="#0f3d68"><i>V<sub>o</sub><sup>*</sup></i>=350V</text>
+        <line x1="78" y1="69" x2="108" y2="69" stroke="#0f3d68" stroke-width="2" marker-end="url(#arr)"/>
+        <circle cx="124" cy="69" r="15" fill="#fff" stroke="#0f3d68" stroke-width="2"/>
+        <text x="118" y="75" font-size="16" fill="#0f3d68">&Sigma;</text>
+        <text x="97" y="63" font-size="13" fill="#15803d">+</text>
+        <text x="129" y="99" font-size="15" fill="#b91c1c">&minus;</text>
+
+        <!-- PI Tensao -->
+        <line x1="139" y1="69" x2="168" y2="69" stroke="#0f3d68" stroke-width="2" marker-end="url(#arr)"/>
+        <rect x="170" y="47" width="95" height="44" rx="6" fill="#eff6ff" stroke="#0f3d68" stroke-width="2"/>
+        <text x="184" y="66" font-size="13" font-weight="bold" fill="#0f3d68">PI Tensão</text>
+        <text x="193" y="83" font-size="11" fill="#1d4ed8">(PI-CP)</text>
+
+        <!-- Multiplicador -->
+        <line x1="265" y1="69" x2="306" y2="69" stroke="#0f3d68" stroke-width="2" marker-end="url(#arr)"/>
+        <text x="275" y="61" font-family="Cambria Math, serif" font-size="14" fill="#c2410c"><span class="hat"><i>I</i></span><sub><i>L</i></sub><sup>*</sup></text>
+        <rect x="308" y="51" width="36" height="36" rx="4" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>
+        <text x="319" y="75" font-size="18" fill="#c2410c">&times;</text>
+        <!-- Sincronismo |sin(wt)| -->
+        <line x1="326" y1="15" x2="326" y2="49" stroke="#c2410c" stroke-width="2" marker-end="url(#arrRed)"/>
+        <text x="268" y="13" font-family="Cambria Math, serif" font-size="13" fill="#c2410c">|<i>v<sub>s</sub></i>| / <span class="hat"><i>V</i></span><sub><i>s</i></sub> = |sin(&omega;<sub><i>s</i></sub><i>t</i>)|</text>
+
+        <!-- Somador Corrente -->
+        <line x1="344" y1="69" x2="388" y2="69" stroke="#0f3d68" stroke-width="2" marker-end="url(#arr)"/>
+        <text x="355" y="61" font-family="Cambria Math, serif" font-size="14" fill="#0f3d68"><i>i<sub>L</sub><sup>*</sup></i></text>
+        <circle cx="404" cy="69" r="15" fill="#fff" stroke="#0f3d68" stroke-width="2"/>
+        <text x="398" y="75" font-size="16" fill="#0f3d68">&Sigma;</text>
+        <text x="377" y="63" font-size="13" fill="#15803d">+</text>
+        <text x="409" y="99" font-size="15" fill="#b91c1c">&minus;</text>
+
+        <!-- PI Corrente -->
+        <line x1="419" y1="69" x2="448" y2="69" stroke="#0f3d68" stroke-width="2" marker-end="url(#arr)"/>
+        <rect x="450" y="47" width="102" height="44" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>
+        <text x="462" y="66" font-size="13" font-weight="bold" fill="#c2410c">PI Corrente</text>
+        <text x="474" y="83" font-size="11" fill="#9a3412">(PI-CPO)</text>
+
+        <!-- PWM -->
+        <line x1="552" y1="69" x2="580" y2="69" stroke="#0f3d68" stroke-width="2" marker-end="url(#arr)"/>
+        <rect x="582" y="47" width="64" height="44" rx="6" fill="#f8fafc" stroke="#0f3d68" stroke-width="2"/>
+        <text x="596" y="74" font-size="13" font-weight="bold" fill="#0f3d68">PWM</text>
+
+        <!-- Planta Gi(s) -->
+        <line x1="646" y1="69" x2="674" y2="69" stroke="#0f3d68" stroke-width="2" marker-end="url(#arr)"/>
+        <rect x="676" y="47" width="68" height="44" rx="6" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+        <text x="692" y="74" font-family="Cambria Math, serif" font-size="15" fill="#15803d"><i>G<sub>i</sub></i>(<i>s</i>)</text>
+
+        <!-- Planta Gv(s) -->
+        <line x1="744" y1="69" x2="778" y2="69" stroke="#0f3d68" stroke-width="2" marker-end="url(#arr)"/>
+        <text x="754" y="61" font-family="Cambria Math, serif" font-size="14" fill="#0f3d68"><i>i<sub>L</sub></i></text>
+        <rect x="780" y="47" width="68" height="44" rx="6" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+        <text x="796" y="74" font-family="Cambria Math, serif" font-size="15" fill="#15803d"><i>G<sub>v</sub></i>(<i>s</i>)</text>
+
+        <!-- Saida Vo -->
+        <line x1="848" y1="69" x2="875" y2="69" stroke="#0f3d68" stroke-width="2"/>
+        <text x="855" y="61" font-family="Cambria Math, serif" font-size="15" fill="#0f3d68"><i>v<sub>o</sub></i></text>
+
+        <!-- Realimentacao Corrente -->
+        <circle cx="760" cy="69" r="3" fill="#0f3d68"/>
+        <polyline points="760,69 760,128 404,128 404,86" fill="none" stroke="#0f3d68" stroke-width="1.8" marker-end="url(#arr)"/>
+        <text x="545" y="122" font-size="12" fill="#475569">Malha Interna Rápida (Corrente)</text>
+
+        <!-- Realimentacao Tensao -->
+        <circle cx="862" cy="69" r="3" fill="#0f3d68"/>
+        <polyline points="862,69 862,164 124,164 124,86" fill="none" stroke="#0f3d68" stroke-width="1.8" marker-end="url(#arr)"/>
+        <text x="445" y="158" font-size="12" fill="#475569">Malha Externa Lenta (Tensão)</text>
+      </svg>
+      <div class="fig-caption"><strong>Figura 4.1:</strong> Estrutura de controle em cascata do Retificador PFC para o Grupo 8: PI-CP na malha externa de tensão e PI-CPO na malha interna de corrente.</div>
+    </div>
+
+    <h3>4.1. Parametrização do Bloco Regulador PI no PSIM</h3>
+    <p>
+      No domínio do tempo, a ação de um controlador Proporcional-Integral sobre o erro <span class="math">&varepsilon;(<i>t</i>)</span>, parametrizada pelo ganho proporcional <span class="math"><i>K<sub>pi</sub></i></span> e pela constante de tempo de integração <span class="math"><i>T<sub>i</sub></i></span> (exatamente os dois campos <code class="param">Gain</code> e <code class="param">Time Constant</code> do bloco <code class="param">PI</code> nativo do PSIM), escreve-se:
+    </p>
+    <div class="eq-box">
+      <div class="eq-content">
+        <span><i>u</i>(<i>t</i>) = <i>K<sub>pi</sub></i> &varepsilon;(<i>t</i>) + <span class="frac"><span class="num"><i>K<sub>pi</sub></i></span><span class="den"><i>T<sub>i</sub></i></span></span> <span class="int-sym">&int;</span> &varepsilon;(<i>t</i>) <i>dt</i></span>
+      </div>
+      <span class="eq-num">(Eq. 4.1)</span>
+    </div>
+    <p>Aplicando a Transformada de Laplace sob condições iniciais nulas (<span class="math">&Lscr;{&int;&varepsilon;(<i>t</i>)<i>dt</i>} = <i>E</i>(<i>s</i>)/<i>s</i></span>) e colocando <span class="math"><i>K<sub>pi</sub></i></span> em evidência (<strong>Cap. IX, Slides 13 e 16</strong>):</p>
+    <div class="eq-box">
+      <div class="eq-content">
+        <span><i>G<sub>PI</sub></i>(<i>s</i>) = <span class="frac"><span class="num"><i>U</i>(<i>s</i>)</span><span class="den"><i>E</i>(<i>s</i>)</span></span> = <i>K<sub>pi</sub></i> <span style="font-size:1.25em">(</span>1 + <span class="frac"><span class="num">1</span><span class="den"><i>s T<sub>i</sub></i></span></span><span style="font-size:1.25em">)</span> = <i>K<sub>pi</sub></i> <span class="frac"><span class="num"><i>s</i> + <span class="frac"><span class="num">1</span><span class="den"><i>T<sub>i</sub></i></span></span></span><span class="den"><i>s</i></span></span> = <i>K<sub>pi</sub></i> <span class="frac"><span class="num"><i>s</i> + <i>z</i></span><span class="den"><i>s</i></span></span> , &nbsp;&nbsp;onde&nbsp; <strong><i>z</i> = <span class="frac"><span class="num">1</span><span class="den"><i>T<sub>i</sub></i></span></span></strong></span>
+      </div>
+      <span class="eq-num">(Eq. 4.2)</span>
+    </div>
+    <p>
+      Portanto, o controlador PI introduz um <strong>polo na origem (<span class="math"><i>s</i> = 0</span>)</strong> — que garante erro nulo em regime permanente para referências constantes — e um <strong>zero real em <span class="math"><i>s</i> = &minus;<i>z</i> = &minus;1/<i>T<sub>i</sub></i></span></strong>, cuja posição podemos escolher livremente através de <span class="math"><i>T<sub>i</sub></i></span>!
+    </p>
+
+    <h3>4.2. Projeto do Controlador de Corrente — Critério PI-CPO (Cancelamento de Polos com Ajuste Fino)</h3>
+
+    <div class="step-card">
+      <div class="step-header"><span class="step-num">Passo 1</span> Dedução da Função de Transferência da Planta de Corrente <i>G<sub>i</sub></i>(<i>s</i>) (Cap. IX, Slide 12)</div>
+      <p>
+        Aplicando a LKT ao indutor real (indutância <span class="math"><i>L<sub>d</sub></i></span> em série com sua resistência intrínseca <span class="math"><i>r<sub>L</sub></i></span>), a relação diferencial entre a tensão sobre o ramo indutivo <span class="math"><i>v<sub>L</sub></i>(<i>t</i>)</span> e sua corrente <span class="math"><i>i<sub>L</sub></i>(<i>t</i>)</span> é:
+      </p>
+      <div class="eq-box">
+        <div class="eq-content">
+          <span><i>v<sub>L</sub></i>(<i>t</i>) = <i>r<sub>L</sub></i> <i>i<sub>L</sub></i>(<i>t</i>) + <i>L<sub>d</sub></i> <span class="frac"><span class="num"><i>di<sub>L</sub></i>(<i>t</i>)</span><span class="den"><i>dt</i></span></span></span>
+        </div>
+        <span class="eq-num">(Eq. 4.3)</span>
+      </div>
+      <p>Aplicando a Transformada de Laplace com condições iniciais nulas (<span class="math"><i>i<sub>L</sub></i>(0) = 0</span>) e dividindo numerador e denominador por <span class="math"><i>L<sub>d</sub></i></span> para escrever o polinômio mônico:</p>
+      <div class="eq-box">
+        <div class="eq-content">
+          <span><i>V<sub>L</sub></i>(<i>s</i>) = (<i>r<sub>L</sub></i> + <i>sL<sub>d</sub></i>) <i>I<sub>L</sub></i>(<i>s</i>) &nbsp;&rArr;&nbsp; <strong><i>G<sub>i</sub></i>(<i>s</i>) = <span class="frac"><span class="num"><i>I<sub>L</sub></i>(<i>s</i>)</span><span class="den"><i>V<sub>L</sub></i>(<i>s</i>)</span></span> = <span class="frac"><span class="num">1</span><span class="den"><i>sL<sub>d</sub></i> + <i>r<sub>L</sub></i></span></span> = <span class="frac"><span class="num">1 / <i>L<sub>d</sub></i></span><span class="den"><i>s</i> + <span class="frac"><span class="num"><i>r<sub>L</sub></i></span><span class="den"><i>L<sub>d</sub></i></span></span></span></span></strong></span>
+        </div>
+        <span class="eq-num">(Eq. 4.4)</span>
+      </div>
+      <p style="margin-bottom:0">
+        Vemos que a planta de corrente é de 1ª ordem e possui um polo real em <span class="math"><i>s</i> = &minus;<i>r<sub>L</sub></i> / <i>L<sub>d</sub></i></span>. No modelo do modulador PWM (<span class="math"><i>V<sub>L</sub></i>(<i>s</i>)/<i>V<sub>L</sub><sup>*</sup></i>(<i>s</i>) = 1/(1 + <i>s&tau;<sub>v</sub></i>)</span>, <strong>Slide 12</strong>), o atraso <span class="math">&tau;<sub>v</sub></span> de meio período de chaveamento (<span class="math">25 &mu;s</span>) é considerado desprezível frente à dinâmica da malha.
+      </p>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header"><span class="step-num">Passo 2</span> Dedução Base por Cancelamento de Polos (PI-CP — Cap. IX, Slides 13, 14 e 22)</div>
+      <p>Multiplicando o controlador <span class="math"><i>G<sub>PI,i</sub></i>(<i>s</i>)</span> (Eq. 4.2) pela planta <span class="math"><i>G<sub>i</sub></i>(<i>s</i>)</span> (Eq. 4.4), obtemos a Função de Transferência de <strong>malha aberta</strong> <span class="math"><i>G<sub>oi</sub></i>(<i>s</i>)</span>:</p>
+      <div class="eq-box">
+        <div class="eq-content">
+          <span><i>G<sub>oi</sub></i>(<i>s</i>) = <i>G<sub>PI,i</sub></i>(<i>s</i>) &middot; <i>G<sub>i</sub></i>(<i>s</i>) = <span class="frac"><span class="num">(<i>K<sub>pi</sub></i> / <i>L<sub>d</sub></i>)(<i>s</i> + <i>z<sub>i</sub></i>)</span><span class="den"><i>s</i> <span style="font-size:1.15em">(</span><i>s</i> + <span class="frac"><span class="num"><i>r<sub>L</sub></i></span><span class="den"><i>L<sub>d</sub></i></span></span><span style="font-size:1.15em">)</span></span></span></span>
+        </div>
+        <span class="eq-num">(Eq. 4.5)</span>
+      </div>
+      <p>
+        Pelo critério de <strong>Cancelamento de Polos</strong>, posicionamos o zero <span class="math"><i>z<sub>i</sub></i></span> do PI exatamente em cima do polo lento <span class="math"><i>r<sub>L</sub></i> / <i>L<sub>d</sub></i></span> da planta, cancelando o fator <span class="math">(<i>s</i> + <i>r<sub>L</sub></i>/<i>L<sub>d</sub></i>)</span> no numerador e no denominador:
+      </p>
+      <div class="eq-box">
+        <div class="eq-content">
+          <span><i>z<sub>i</sub></i> = <span class="frac"><span class="num">1</span><span class="den"><i>T<sub>ii,CP</sub></i></span></span> = <span class="frac"><span class="num"><i>r<sub>L</sub></i></span><span class="den"><i>L<sub>d</sub></i></span></span> &nbsp;&rArr;&nbsp; <strong><i>T<sub>ii,CP</sub></i> = <span class="frac"><span class="num"><i>L<sub>d</sub></i></span><span class="den"><i>r<sub>L</sub></i></span></span></strong> &nbsp;&rArr;&nbsp; <i>G<sub>oi</sub></i>(<i>s</i>) = <span class="frac"><span class="num"><i>K<sub>pi</sub></i> / <i>L<sub>d</sub></i></span><span class="den"><i>s</i></span></span></span>
+        </div>
+        <span class="eq-num">(Eq. 4.6)</span>
+      </div>
+      <p>Fechando a malha com realimentação unitária negativa, a FT de <strong>malha fechada</strong> <span class="math"><i>G<sub>fi</sub></i>(<i>s</i>)</span> resulta em:</p>
+      <div class="eq-box">
+        <div class="eq-content">
+          <span><i>G<sub>fi</sub></i>(<i>s</i>) = <span class="frac"><span class="num"><i>G<sub>oi</sub></i>(<i>s</i>)</span><span class="den">1 + <i>G<sub>oi</sub></i>(<i>s</i>)</span></span> = <span class="frac"><span class="num"><span class="frac"><span class="num"><i>K<sub>pi</sub></i> / <i>L<sub>d</sub></i></span><span class="den"><i>s</i></span></span></span><span class="den">1 + <span class="frac"><span class="num"><i>K<sub>pi</sub></i> / <i>L<sub>d</sub></i></span><span class="den"><i>s</i></span></span></span></span> = <strong><span class="frac"><span class="num"><i>K<sub>pi</sub></i> / <i>L<sub>d</sub></i></span><span class="den"><i>s</i> + <i>K<sub>pi</sub></i> / <i>L<sub>d</sub></i></span></span></strong> = <span class="frac"><span class="num">1 / &tau;<sub><i>mf</i></sub></span><span class="den"><i>s</i> + 1 / &tau;<sub><i>mf</i></sub></span></span></span>
+        </div>
+        <span class="eq-num">(Eq. 4.7)</span>
+      </div>
+      <p>
+        <strong>De onde vem a fórmula <span class="math"><i>T<sub>s</sub></i> = 4 / (<i>K<sub>pi</sub></i>/<i>L<sub>d</sub></i>)</span>? Vamos deduzi-la!</strong> Para uma entrada em degrau unitário <span class="math"><i>R</i>(<i>s</i>) = 1/<i>s</i></span>, a saída em malha fechada é <span class="math"><i>Y</i>(<i>s</i>) = <span class="frac"><span class="num">1/&tau;<sub><i>mf</i></sub></span><span class="den"><i>s</i>(<i>s</i> + 1/&tau;<sub><i>mf</i></sub>)</span></span> = <span class="frac"><span class="num">1</span><span class="den"><i>s</i></span></span> &minus; <span class="frac"><span class="num">1</span><span class="den"><i>s</i> + 1/&tau;<sub><i>mf</i></sub></span></span></span>, cuja Transformada Inversa de Laplace é <span class="math"><i>y</i>(<i>t</i>) = 1 &minus; <i>e</i><sup>&minus;<i>t</i>/&tau;<sub><i>mf</i></sub></sup></span>, com constante de tempo <span class="math">&tau;<sub><i>mf</i></sub> = <i>L<sub>d</sub></i> / <i>K<sub>pi</sub></i></span>. Pelo <strong>critério de acomodação de 2%</strong> (regime permanente atingido quando o erro cai a <span class="math">2% = 0,02</span>):
+      </p>
+      <div class="eq-box">
+        <div class="eq-content">
+          <span><i>e</i><sup>&minus;<i>T<sub>si</sub></i> / &tau;<sub><i>mf</i></sub></sup> = 0,02 &nbsp;&rArr;&nbsp; <span class="frac"><span class="num"><i>T<sub>si</sub></i></span><span class="den">&tau;<sub><i>mf</i></sub></span></span> = &minus;ln(0,02) = 3,912 &cong; <strong>4</strong> &nbsp;&rArr;&nbsp; <i>T<sub>si</sub></i> = <span class="frac"><span class="num">4</span><span class="den"><i>K<sub>pi,CP</sub></i> / <i>L<sub>d</sub></i></span></span> &nbsp;&rArr;&nbsp; <strong><i>K<sub>pi,CP</sub></i> = <span class="frac"><span class="num">4 <i>L<sub>d</sub></i></span><span class="den"><i>T<sub>si</sub></i></span></span></strong></span>
+        </div>
+        <span class="eq-num">(Eq. 4.8)</span>
+      </div>
+      <p style="margin-bottom:0">
+        <strong>Critério de desempenho da malha de corrente:</strong> A corrente deve estabilizar pelo menos 10 vezes mais lento que o período de chaveamento (<span class="math"><i>T<sub>sw</sub></i> = 50 &mu;s</span>) para não amplificar o ruído PWM, porém muito mais rápido que o semiciclo da rede (<span class="math">8,33 ms</span>). Adotando exatamente o critério do <strong>Slide 22 do Cap. IX</strong>, <span class="math"><strong><i>T<sub>si</sub></i> = 500 &mu;s = 10 <i>T<sub>sw</sub></i></strong></span>:
+        <br>• Com <span class="math"><i>L<sub>d</sub></i> = 19,77 mH</span> (analítico): <span class="math"><i>T<sub>ii,CP</sub></i> = 0,01977 / 0,5 = 0,03954 s</span> e <span class="math"><i>K<sub>pi,CP</sub></i> = (4 &middot; 0,01977) / (500 &times; 10<sup>&minus;6</sup>) = 158,16</span>.
+        <br>• Com <span class="math"><i>L<sub>d</sub></i> = 20 mH</span> (comercial do circuito): <span class="math"><i>T<sub>ii,CP</sub></i> = 0,020 / 0,5 = 0,040 s</span> e <span class="math"><i>K<sub>pi,CP</sub></i> = (4 &middot; 0,020) / (500 &times; 10<sup>&minus;6</sup>) = 160</span>.
+      </p>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header"><span class="step-num">Passo 3</span> Aplicação do Critério do Grupo 8: PI-CPO (Cancelamento de Polos com Ajuste Fino — Cap. IX, Slide 25)</div>
+      <p>
+        Conforme estabelecido pelo Prof. Ricardo Lúcio no <strong>Slide 25 do Cap. IX</strong>, o regulador <strong>PI-CPO</strong> parte dos ganhos obtidos pelo Cancelamento de Polos (PI-CP) e realiza o ajuste fino reduzindo pela metade o ganho proporcional e a constante de tempo do integrador (o que preserva o ganho integral <span class="math"><i>K<sub>i</sub></i> = <i>K<sub>pi</sub></i> / <i>T<sub>i</sub></i></span>, mas reduz o ganho em alta frequência sobre o modulador PWM e desloca o zero para <span class="math">2<i>r<sub>L</sub></i>/<i>L<sub>d</sub></i></span>):
+      </p>
+      <div class="eq-box result">
+        <div class="eq-content">
+          <span>
+            <strong>PI-CPO (Corrente):</strong> &nbsp;
+            <i>K<sub>pi</sub><sup>CPO</sup></i> = <span class="frac"><span class="num"><i>K<sub>pi,CP</sub></i></span><span class="den">2</span></span> = <strong>79,08</strong> &nbsp;(ou <strong>80</strong> p/ 20 mH)
+            &nbsp;&nbsp;|&nbsp;&nbsp;
+            <i>T<sub>ii</sub><sup>CPO</sup></i> = <span class="frac"><span class="num"><i>T<sub>ii,CP</sub></i></span><span class="den">2</span></span> = <strong>0,01977 s</strong> &nbsp;(ou <strong>0,020 s</strong> p/ 20 mH)
+          </span>
+        </div>
+        <span class="eq-num">(Eq. 4.9)</span>
+      </div>
+    </div>
+
+    <h3>4.3. Projeto do Controlador de Tensão — Critério PI-CP (Cancelamento de Polos)</h3>
+
+    <div class="step-card">
+      <div class="step-header"><span class="step-num">Passo 1</span> Dedução da Função de Transferência da Planta de Tensão <i>G<sub>v</sub></i>(<i>s</i>) (Cap. IX, Slide 15)</div>
+      <p>
+        Como a malha interna de corrente é muito mais rápida que a malha externa de tensão, na modelagem de baixa frequência considera-se que a malha de corrente não impõe atraso (<strong>Cap. IX, Slide 15</strong>). Aplicando a LKC ao barramento CC (desprezando a resistência série equivalente ESR do capacitor, já que <span class="math"><i>R<sub>o</sub></i> &gg; ESR</span>):
+      </p>
+      <div class="eq-box">
+        <div class="eq-content">
+          <span><i>i<sub>d</sub></i>(<i>t</i>) = <i>i<sub>C</sub></i>(<i>t</i>) + <i>i<sub>R</sub></i>(<i>t</i>) = <i>C</i> <span class="frac"><span class="num"><i>dv<sub>o</sub></i>(<i>t</i>)</span><span class="den"><i>dt</i></span></span> + <span class="frac"><span class="num"><i>v<sub>o</sub></i>(<i>t</i>)</span><span class="den"><i>R<sub>o</sub></i></span></span></span>
+        </div>
+        <span class="eq-num">(Eq. 4.10)</span>
+      </div>
+      <p>Aplicando a Transformada de Laplace sob condições iniciais nulas e dividindo numerador e denominador por <span class="math"><i>C</i></span>:</p>
+      <div class="eq-box">
+        <div class="eq-content">
+          <span><i>I<sub>d</sub></i>(<i>s</i>) = <span style="font-size:1.15em">(</span><i>sC</i> + <span class="frac"><span class="num">1</span><span class="den"><i>R<sub>o</sub></i></span></span><span style="font-size:1.15em">)</span> <i>V<sub>o</sub></i>(<i>s</i>) &nbsp;&rArr;&nbsp; <strong><i>G<sub>v</sub></i>(<i>s</i>) = <span class="frac"><span class="num"><i>V<sub>o</sub></i>(<i>s</i>)</span><span class="den"><i>I<sub>d</sub></i>(<i>s</i>)</span></span> = <span class="frac"><span class="num">1 / <i>C</i></span><span class="den"><i>s</i> + <span class="frac"><span class="num">1</span><span class="den"><i>R<sub>o</sub> C</i></span></span></span></span></strong></span>
+        </div>
+        <span class="eq-num">(Eq. 4.11)</span>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header"><span class="step-num">Passo 2</span> Aplicação do Critério do Grupo 8: PI-CP (Cancelamento de Polos — Cap. IX, Slides 16, 17 e 23)</div>
+      <p>
+        Multiplicando o controlador de tensão <span class="math"><i>G<sub>PI,v</sub></i>(<i>s</i>) = <i>K<sub>pv</sub></i>(<i>s</i> + <i>z<sub>v</sub></i>)/<i>s</i></span> pela planta <span class="math"><i>G<sub>v</sub></i>(<i>s</i>)</span>, obtemos a FT de malha aberta <span class="math"><i>G<sub>ov</sub></i>(<i>s</i>)</span>:
+      </p>
+      <div class="eq-box">
+        <div class="eq-content">
+          <span><i>G<sub>ov</sub></i>(<i>s</i>) = <span class="frac"><span class="num">(<i>K<sub>pv</sub></i> / <i>C</i>)(<i>s</i> + <i>z<sub>v</sub></i>)</span><span class="den"><i>s</i> <span style="font-size:1.15em">(</span><i>s</i> + <span class="frac"><span class="num">1</span><span class="den"><i>R<sub>o</sub> C</i></span></span><span style="font-size:1.15em">)</span></span></span></span>
+        </div>
+        <span class="eq-num">(Eq. 4.12)</span>
+      </div>
+      <p>
+        Pelo critério <strong>PI-CP (Cancelamento de Polos)</strong> exigido para a malha de tensão do <strong>Grupo 8</strong>, igualamos o zero <span class="math"><i>z<sub>v</sub></i> = 1/<i>T<sub>iv</sub></i></span> exatamente ao polo <span class="math">1/(<i>R<sub>o</sub>C</i>)</span> da planta:
+      </p>
+      <div class="eq-box">
+        <div class="eq-content">
+          <span><i>z<sub>v</sub></i> = <span class="frac"><span class="num">1</span><span class="den"><i>T<sub>iv</sub></i></span></span> = <span class="frac"><span class="num">1</span><span class="den"><i>R<sub>o</sub> C</i></span></span> &nbsp;&rArr;&nbsp; <strong><i>T<sub>iv</sub></i> = <i>R<sub>o</sub> C</i></strong></span>
+        </div>
+        <span class="eq-num">(Eq. 4.13)</span>
+      </div>
+      <p>
+        Cancelando os termos <span class="math">(<i>s</i> + 1/<i>R<sub>o</sub>C</i>)</span> e fechando a malha (<span class="math"><i>G<sub>fv</sub></i> = <i>G<sub>ov</sub></i> / (1 + <i>G<sub>ov</sub></i>)</span>), recaímos novamente em um sistema de 1ª ordem <span class="math"><i>G<sub>fv</sub></i>(<i>s</i>) = (<i>K<sub>pv</sub></i>/<i>C</i>) / (<i>s</i> + <i>K<sub>pv</sub></i>/<i>C</i>)</span>, cujo tempo de acomodação de 2% (<span class="math"><i>T<sub>sv</sub></i> = 4&tau;<sub><i>mf,v</i></sub></span>) fornece o ganho proporcional <span class="math"><i>K<sub>pv</sub></i></span>:
+      </p>
+      <div class="eq-box">
+        <div class="eq-content">
+          <span><i>T<sub>sv</sub></i> = <span class="frac"><span class="num">4</span><span class="den"><i>K<sub>pv</sub></i> / <i>C</i></span></span> &nbsp;&rArr;&nbsp; <strong><i>K<sub>pv</sub></i> = <span class="frac"><span class="num">4 <i>C</i></span><span class="den"><i>T<sub>sv</sub></i></span></span></strong></span>
+        </div>
+        <span class="eq-num">(Eq. 4.14)</span>
+      </div>
+
+      <div class="callout warn">
+        <span class="callout-title">⚠️ Ponto Crucial de Projeto: Por que a Malha de Tensão TEM que ser Lenta?</span>
+        O enunciado pede para projetar <em>"observando os critérios de desempenho mais adequado"</em>. Lembre-se da Eq. (2.19): a tensão <span class="math"><i>v<sub>o</sub></i>(<i>t</i>)</span> possui uma ondulação natural e inevitável em <span class="math"><strong>2<i>f<sub>i</sub></i> = 120 Hz</strong></span> (<span class="math"><i>T<sub>2f</sub></i> = 8,33 ms</span>). Se escolhermos <span class="math"><i>T<sub>sv</sub></i></span> muito curto (como <span class="math">10 ms</span> no exemplo inicial do Slide 23, que gerou <span class="math"><i>THD<sub>i</sub></i> = 11%</span> no Slide 24), o PI de tensão tenta "corrigir" o <em>ripple</em> de 120 Hz, fazendo <span class="math"><span class="hat"><i>I</i></span><sub><i>L</i></sub><sup>*</sup>(<i>t</i>)</span> oscilar em 120 Hz. Quando o multiplicador faz <span class="math">sin(2&omega;<sub><i>s</i></sub><i>t</i>) &middot; sin(&omega;<sub><i>s</i></sub><i>t</i>) = <span class="frac"><span class="num">1</span><span class="den">2</span></span>[cos(&omega;<sub><i>s</i></sub><i>t</i>) &minus; cos(3&omega;<sub><i>s</i></sub><i>t</i>)]</span>, surge um <strong>forte 3º harmônico (180 Hz)</strong> que deforma a corrente da rede! Por isso, na <strong>Lista de Exercícios 13 (Item 3)</strong>, o Prof. Ricardo Lúcio especifica <span class="math"><strong><i>T<sub>sv</sub></i> = 0,5 s</strong></span> (banda passante bem abaixo de 120 Hz). Abaixo apresentamos ambos os cálculos!
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Capacitância Considerada</th>
+            <th>Constante de Tempo <i>T<sub>iv</sub> = R<sub>o</sub>C</i></th>
+            <th>Ganho <i>K<sub>pv</sub></i> (Critério Inicial Cap. IX: <i>T<sub>sv</sub></i> = 10 ms)</th>
+            <th>Ganho <i>K<sub>pv</sub></i> (Critério Adequado Lista 13: <i>T<sub>sv</sub></i> = 0,5 s)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong><i>C<sub>min</sub></i> = 368,11 &mu;F</strong> (Slide 20)</td>
+            <td class="math">72,0588 &times; 368,11&mu; = <strong>0,02653 s</strong></td>
+            <td class="math">4 &times; 368,11&mu; / 0,01 = <strong>0,1472</strong></td>
+            <td class="math">4 &times; 368,11&mu; / 0,5 = <strong>0,00295</strong></td>
+          </tr>
+          <tr class="highlight-row">
+            <td><strong><i>C</i> = 800 &mu;F</strong> (Usado no seu PSIM)</td>
+            <td class="math">72,0588 &times; 800&mu; = <strong>0,05765 s</strong></td>
+            <td class="math">4 &times; 800&mu; / 0,01 = <strong>0,3200</strong></td>
+            <td class="math">4 &times; 800&mu; / 0,5 = <strong>0,00640</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO 5 -->
+    <!-- ===================================================================== -->
+    <h2 id="sec5"><span class="sec-badge">QUESITOS 4 e 5</span> Simulação Analítica, Ajuste Fino e Limites Físicos</h2>
+
+    <h3>5.1. O Fenômeno Físico Descoberto no PFC2 (2 Quadrantes com <i>L<sub>d</sub></i> = 20 mH)</h3>
+    <p>
+      Ao simular o <strong>Quesito 4</strong> (ganhos nominais do Quesito 3) e partir para o <strong>Quesito 5</strong> (<em>"Faça ajustes nos ganhos dos controladores de tensão e de corrente para obter um THD &lt; 0,2% e fator de potência FP &gt; 0,98"</em>), surge uma propriedade física fundamental da topologia de <strong>2 quadrantes</strong> que impede o cumprimento das metas apenas ajustando ganhos com <span class="math"><i>L<sub>d</sub></i> = 20 mH</span>:
+    </p>
+
+    <div class="step-card">
+      <div class="step-header"><span class="step-num">Demonstração Física</span> Por que <i>L<sub>d</sub></i> = 20 mH impõe um limite de <i>di<sub>L</sub>/dt</i> (<i>Slew-Rate</i>) em 2 Quadrantes?</div>
+      <p>
+        Para que o indutor sintetize fielmente a corrente senoidal retificada <span class="math"><span class="bar"><i>i</i></span><sub><i>L</i></sub>(<i>t</i>) = <span class="hat"><i>I</i></span><sub><i>L</i></sub> sin(&omega;<sub><i>s</i></sub><i>t</i>)</span> durante o semiciclo <span class="math">0 &lt; &omega;<sub><i>s</i></sub><i>t</i> &lt; &pi;</span>, a tensão média <span class="math"><span class="bar"><i>v</i></span><sub><i>L</i></sub>(<i>t</i>)</span> exigida nos terminais de <span class="math"><i>L<sub>d</sub></i></span> pela Lei de Faraday/LKT é:
+      </p>
+      <div class="eq-box">
+        <div class="eq-content">
+          <span><span class="bar"><i>v</i></span><sub><i>L,req</i></sub>(<i>t</i>) = <i>L<sub>d</sub></i> <span class="frac"><span class="num"><i>d</i>[<span class="hat"><i>I</i></span><sub><i>L</i></sub> sin(&omega;<sub><i>s</i></sub><i>t</i>)]</span><span class="den"><i>dt</i></span></span> + <i>r<sub>L</sub></i> <span class="hat"><i>I</i></span><sub><i>L</i></sub> sin(&omega;<sub><i>s</i></sub><i>t</i>) = <strong>&omega;<sub><i>s</i></sub> <i>L<sub>d</sub></i> <span class="hat"><i>I</i></span><sub><i>L</i></sub> cos(&omega;<sub><i>s</i></sub><i>t</i>) + <i>r<sub>L</sub></i> <span class="hat"><i>I</i></span><sub><i>L</i></sub> sin(&omega;<sub><i>s</i></sub><i>t</i>)</strong></span>
+        </div>
+        <span class="eq-num">(Eq. 5.1)</span>
+      </div>
+      <p>
+        Contudo, na topologia de <strong>2 quadrantes</strong> (ponte de diodos + Boost), mesmo fechando o IGBT 100% do tempo (<span class="math"><i>d</i>(<i>t</i>) = 1</span>), a <strong>máxima tensão positiva disponível</strong> para fazer a corrente subir é a própria tensão retificada da rede, <span class="math">|<i>v<sub>s</sub></i>(<i>t</i>)| = <span class="hat"><i>V</i></span><sub><i>s</i></sub> sin(&omega;<sub><i>s</i></sub><i>t</i>)</span>! Calculando <span class="math">&omega;<sub><i>s</i></sub> <i>L<sub>d</sub></i> <span class="hat"><i>I</i></span><sub><i>L</i></sub></span> para <span class="math"><i>L<sub>d</sub></i> = 19,77 mH</span>:
+      </p>
+      <div class="eq-box">
+        <div class="eq-content">
+          <span>&omega;<sub><i>s</i></sub> <i>L<sub>d</sub></i> <span class="hat"><i>I</i></span><sub><i>L</i></sub> = 376,9911 &middot; 0,01977 &middot; 21,8560 = <strong>162,90 V &gt; <span class="hat"><i>V</i></span><sub><i>s</i></sub> = 155,56 V !!</strong></span>
+        </div>
+        <span class="eq-num">(Eq. 5.2)</span>
+      </div>
+      <p style="margin-bottom:0">
+        Ou seja: desde o cruzamento por zero (<span class="math">&omega;<sub><i>s</i></sub><i>t</i> = 0&deg;</span>, onde <span class="math">|<i>v<sub>s</sub></i>| = 0 V</span> mas o indutor precisaria de <span class="math">162,9 V</span> para subir na inclinação senoidal!) até o ângulo crítico <span class="math">&theta;<sub><i>c</i></sub> = arctan[162,90 / (155,56 &minus; 10,93)] = <strong>48,4&deg;</strong></span> (ou <span class="math"><strong>48,7&deg;</strong></span> para <span class="math">20 mH</span>), o indutor sofre <strong>distorção de cruzamento por zero (<em>cusp distortion</em>)</strong> por falta de tensão disponível! Isso atrasa a fase fundamental da corrente e impõe um teto físico intransponível por ganhos de controle: na simulação real do grupo no PSIM com <span class="math"><i>L<sub>d</sub></i> = 20 mH</span> (mesmo com <span class="math"><i>K<sub>pv</sub></i> = 0,015</span>), obteve-se apenas <strong><i>FP</i> = 0,919</strong> e <strong><i>THD<sub>i</sub></i> = 24,11%</strong> (e, no limite teórico do controlador de corrente, <span class="math"><i>FP<sub>max</sub></i> &cong; 0,963</span> e <span class="math"><i>THD<sub>i</sub></i> &cong; 17%</span>).
+      </p>
+    </div>
+
+    <h3>5.2. Dedução Analítica dos Ajustes do Quesito 5 (Sem Empirismo)</h3>
+    <p>
+      Para justificar matematicamente cada alteração feita do Quesito 4 para o Quesito 5 — evitando ajustes puramente empíricos — deduzem-se a seguir: (1) o novo ganho da malha de tensão <span class="math"><i>K<sub>pv</sub></i></span> a partir da atenuação exigida do 3º harmônico, (2) o critério físico de redução da indutância <span class="math"><i>L<sub>d</sub></i></span> e seu compromisso entre <em>cusp distortion</em> e <em>ripple</em> de chaveamento, e (3) o recálculo analítico do controlador PI-CPO de corrente.
+    </p>
+
+    <div class="step-card">
+      <div class="step-header"><span class="step-num">Etapa A</span> Dedução Analítica de <i>K<sub>pv</sub></i> pelo Critério de Distorção Harmônica de 3ª Ordem</div>
+      <p>
+        Conforme demonstrado na <strong>Eq. (2.21b)</strong>, para <span class="math"><i>C</i> = 800 &mu;F</span> a tensão do barramento CC apresenta uma ondulação senoidal inevitável de <span class="math">2&omega;<sub><i>s</i></sub></span> (<span class="math">120 Hz</span>) com amplitude de pico <span class="math">&Delta;<i>V<sub>C</sub></i> = <strong>8,0525 V</strong></span>: <span class="math"><i>v<sub>o</sub></i>(<i>t</i>) = <i>V<sub>d</sub></i> &minus; &Delta;<i>V<sub>C</sub></i> sin(2&omega;<sub><i>s</i></sub><i>t</i>)</span>. Em regime permanente, o termo proporcional do PI de tensão (cuja ação integral na frequência de <span class="math">120 Hz</span> é <span class="math">1/(&omega;<sub>2<i>f</i></sub><i>T<sub>iv</sub></i>) = 1/(753,98 &middot; 0,05765) = 0,023 &ll; 1</span>, logo desprezível frente ao ganho proporcional) injeta uma parcela alternada na referência de amplitude <span class="math"><span class="hat"><i>I</i></span><sub><i>L</i></sub><sup>*</sup>(<i>t</i>) = <span class="hat"><i>I</i></span><sub><i>L</i></sub> + <i>K<sub>pv</sub></i> &Delta;<i>V<sub>C</sub></i> sin(2&omega;<sub><i>s</i></sub><i>t</i>)</span>. Ao multiplicar pelo sinal sincronizado <span class="math">|sin(&omega;<sub><i>s</i></sub><i>t</i>)|</span>:
+      </p>
+      <div class="eq-box">
+        <div class="eq-content">
+          <span>
+            <i>i<sub>L</sub><sup>*</sup></i>(<i>t</i>) = <span style="font-size:1.15em">[</span><span class="hat"><i>I</i></span><sub><i>L</i></sub> + <i>K<sub>pv</sub></i> &Delta;<i>V<sub>C</sub></i> sin(2&omega;<sub><i>s</i></sub><i>t</i>)<span style="font-size:1.15em">]</span> |sin(&omega;<sub><i>s</i></sub><i>t</i>)|
+            &nbsp;&rArr;&nbsp;
+            <span class="math"><i>i<sub>s,3</sub></i>(<i>t</i>) = &minus;<span class="frac"><span class="num"><i>K<sub>pv</sub></i> &Delta;<i>V<sub>C</sub></i></span><span class="den">2</span></span> cos(3&omega;<sub><i>s</i></sub><i>t</i>)</span>
+          </span>
+        </div>
+        <span class="eq-num">(Eq. 5.3)</span>
+      </div>
+      <p>
+        onde se aplicou a identidade trigonométrica <span class="math">sin(2&omega;<sub><i>s</i></sub><i>t</i>) sin(&omega;<sub><i>s</i></sub><i>t</i>) = <span class="frac"><span class="num">1</span><span class="den">2</span></span>[cos(&omega;<sub><i>s</i></sub><i>t</i>) &minus; cos(3&omega;<sub><i>s</i></sub><i>t</i>)]</span> (desdobrada para o lado CA pela ponte de diodos). Logo, a distorção harmônica de 3ª ordem devida exclusivamente à malha de tensão é:
+      </p>
+      <div class="eq-box result">
+        <div class="eq-content">
+          <span>
+            <i>THD<sub>3</sub></i> &cong; <span class="frac"><span class="num"><i>I<sub>s3</sub></i></span><span class="den"><i>I<sub>s1</sub></i></span></span> = <strong><span class="frac"><span class="num"><i>K<sub>pv</sub></i> &middot; &Delta;<i>V<sub>C</sub></i></span><span class="den">2 <span class="hat"><i>I</i></span><sub><i>L</i></sub></span></span></strong>
+            &nbsp;&nbsp;&rArr;&nbsp;&nbsp;
+            Para <i>THD<sub>3</sub></i> &lt; 0,2%: &nbsp; <strong><i>K<sub>pv</sub></i> &lt; <span class="frac"><span class="num">0,002 &middot; 2 &middot; 21,8560</span><span class="den">8,0525</span></span> = 0,01086</strong>
+          </span>
+        </div>
+        <span class="eq-num">(Eq. 5.4)</span>
+      </div>
+      <p style="margin-bottom:0">
+        Substituindo os valores na Eq. (5.4), entende-se imediatamente o comportamento da malha de tensão:
+        <br>• <strong>Com o ganho do Quesito 4 (<span class="math"><i>K<sub>pv</sub></i> = 0,32</span>):</strong> <span class="math"><i>THD<sub>3</sub></i> = (0,32 &middot; 8,0525)/(2 &middot; 21,8560) = <strong>5,89%</strong></span> — apenas o ganho da tensão já inviabiliza a meta de <span class="math">0,2%</span>!
+        <br>• <strong>Com <span class="math"><i>K<sub>pv</sub></i> = 0,015</span> (ajuste adotado):</strong> reduz-se o ganho em <span class="math">21,3&times;</span>, caindo a parcela do 3º harmônico para <span class="math"><strong><i>THD<sub>3</sub></i> = 0,276%</strong></span>. (Se desejado cumprir estritamente <span class="math"><i>THD<sub>3</sub></i> &lt; 0,2%</span>, o critério da Lista 13 com <span class="math"><i>T<sub>sv</sub></i> = 0,5 s</span> fornece <span class="math"><i>K<sub>pv</sub></i> = 4<i>C</i>/<i>T<sub>sv</sub></i> = <strong>0,0064</strong></span> &rArr; <span class="math"><i>THD<sub>3</sub></i> = 0,118%</span>.)
+        <br>• <strong>Por que <span class="math"><i>V<sub>o</sub></i></span> fica mais lento (sem violar o enunciado):</strong> Como a potência transferida da rede é <span class="math"><i>P<sub>in</sub></i> = <span class="frac"><span class="num"><span class="hat"><i>V</i></span><sub><i>s</i></sub> <span class="hat"><i>I</i></span><sub><i>L</i></sub><sup>*</sup></span><span class="den">2</span></span></span> e <span class="math"><i>P<sub>o</sub></i> = <i>V<sub>d</sub> I<sub>d</sub></i></span>, o ganho real da planta de tensão entre <span class="math"><span class="hat"><i>I</i></span><sub><i>L</i></sub><sup>*</sup></span> e <span class="math"><i>i<sub>d</sub></i></span> é <span class="math"><i>k<sub>v</sub></i> = <span class="hat"><i>V</i></span><sub><i>s</i></sub> / (2 <i>V<sub>d</sub></i>) = 155,56 / 700 = 0,2222</span>. Assim, a constante de tempo real em malha fechada é <span class="math">&tau;<sub><i>v,real</i></sub> &cong; <span class="frac"><span class="num"><i>C</i></span><span class="den"><i>K<sub>pv</sub></i> &middot; <i>k<sub>v</sub></i></span></span></span>: para <span class="math"><i>K<sub>pv</sub></i> = 0,015</span>, <span class="math">&tau;<sub><i>v,real</i></sub> &cong; <strong>0,24 s</strong></span> (acomoda em ~1,5 a 2,5 s); já para <span class="math"><i>K<sub>pv</sub></i> = 0,0064</span>, <span class="math">&tau;<sub><i>v,real</i></sub> &cong; <strong>0,56 s</strong></span> (~4 a 5 s), oferecendo um ganho de apenas ~0,06% no THD total às custas de mais que dobrar o tempo de simulação. Como o enunciado da atividade <strong>não especifica limite de tempo de acomodação</strong>, <span class="math"><i>K<sub>pv</sub></i> = 0,015</span> com <span class="math">Total Time &ge; 2,5 s</span> é o melhor compromisso prático (e a queda inicial para ~165 V seguida de rampa suave até 350 V é fisicamente esperada pela baixa banda da malha de tensão durante a carga do capacitor).
+      </p>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header"><span class="step-num">Etapa B</span> Justificativa Analítica da Redução de <i>L<sub>d</sub></i> (<span class="math">20 mH &rarr; 2 mH &rarr; 1 mH</span>) e Compromisso <i>Cusp</i> &times; <i>Ripple</i></div>
+      <p>
+        Pela <strong>Eq. (5.2)</strong>, eliminar a distorção de cruzamento por zero em 2 quadrantes exige <span class="math">&omega;<sub><i>s</i></sub><i>L<sub>d</sub></i><span class="hat"><i>I</i></span><sub><i>L</i></sub> &ll; <span class="hat"><i>V</i></span><sub><i>s</i></sub></span>. Durante o intervalo <span class="math">0 &lt; &theta; &lt; &theta;<sup>*</sup></span> em que o indutor satura em <span class="math"><i>d</i>(<i>t</i>) = 1</span>, a corrente real cresce como <span class="math"><i>i<sub>L</sub></i>(&theta;) = <span class="frac"><span class="num"><span class="hat"><i>V</i></span><sub><i>s</i></sub></span><span class="den">&omega;<sub><i>s</i></sub><i>L<sub>d</sub></i></span></span>(1 &minus; cos &theta;) &cong; <span class="frac"><span class="num"><span class="hat"><i>V</i></span><sub><i>s</i></sub></span><span class="den">2&omega;<sub><i>s</i></sub><i>L<sub>d</sub></i></span></span>&theta;<sup>2</sup></span>, alcançando a referência <span class="math"><span class="hat"><i>I</i></span><sub><i>L</i></sub>&theta;</span> apenas em <span class="math">&theta;<sup>*</sup> &cong; <span class="frac"><span class="num">2&omega;<sub><i>s</i></sub><i>L<sub>d</sub></i><span class="hat"><i>I</i></span><sub><i>L</i></sub></span><span class="den"><span class="hat"><i>V</i></span><sub><i>s</i></sub></span></span></span> (o que faz a distorção harmônica de baixa frequência cair aproximadamente com <span class="math"><i>THD<sub>cusp</sub></i> &prop; <i>L<sub>d</sub></i><sup>3/2</sup></span> a <span class="math"><i>L<sub>d</sub></i><sup>2</sup></span>). Por outro lado, pela <strong>Eq. (2.13)</strong>, a ondulação de chaveamento cresce inversamente com <span class="math"><i>L<sub>d</sub></i></span>:
+      </p>
+      <div class="eq-box">
+        <div class="eq-content">
+          <span>
+            &theta;<sub><i>c</i></sub> = arctan<span style="font-size:1.15em">(</span><span class="frac"><span class="num">&omega;<sub><i>s</i></sub> <i>L<sub>d</sub></i> <span class="hat"><i>I</i></span><sub><i>L</i></sub></span><span class="den"><span class="hat"><i>V</i></span><sub><i>s</i></sub> &minus; <i>r<sub>L</sub></i><span class="hat"><i>I</i></span><sub><i>L</i></sub></span></span><span style="font-size:1.15em">)</span>
+            &nbsp;&nbsp;|&nbsp;&nbsp;
+            &Delta;<i>I<sub>L,max</sub></i> = <span class="frac"><span class="num"><span class="hat"><i>V</i></span><sub><i>s</i></sub> (1 &minus; <span class="hat"><i>V</i></span><sub><i>s</i></sub>/<i>V<sub>d</sub></i>)</span><span class="den"><i>L<sub>d</sub></i> <i>f<sub>sw</sub></i></span></span> = <span class="frac"><span class="num">4,321 mA&middot;H</span><span class="den"><i>L<sub>d</sub></i></span></span>
+          </span>
+        </div>
+        <span class="eq-num">(Eq. 5.5)</span>
+      </div>
+      <p>
+        Como o <em>cusp</em> diminui quando <span class="math"><i>L<sub>d</sub></i></span> cai, mas o <em>ripple</em> de chaveamento (<span class="math"><i>THD<sub>sw</sub></i> &prop; 1/<i>L<sub>d</sub></i></span>) aumenta quando <span class="math"><i>L<sub>d</sub></i></span> cai, existe um <strong>ponto de mínimo ótimo</strong> para o <span class="math"><i>THD<sub>i</sub></i></span> total! Calculando para os três patamares (e impondo o limite prático máximo de <span class="math">&Delta;<i>I<sub>L,max</sub></i> &le; 20%</span> de <span class="math"><span class="hat"><i>I</i></span><sub><i>L</i></sub></span>):
+      </p>
+      <div class="eq-box result">
+        <div class="eq-content">
+          <span>
+            <i>L<sub>d,min</sub></i> (p/ &Delta;<i>I<sub>L</sub></i> &le; 20%) = <span class="frac"><span class="num">155,56 &middot; (1 &minus; 155,56/350)</span><span class="den">0,20 &middot; 21,8560 &middot; 20.000</span></span> = <strong>0,989 mH &cong; 1 mH</strong>
+          </span>
+        </div>
+        <span class="eq-num">(Eq. 5.6)</span>
+      </div>
+      <ul style="margin:6px 0 0">
+        <li><strong><i>L<sub>d</sub></i> = 20 mH (Quesito 1/4):</strong> <span class="math">&omega;<sub><i>s</i></sub><i>L<sub>d</sub></i><span class="hat"><i>I</i></span><sub><i>L</i></sub> = 164,8 V &gt; 155,56 V</span> (<span class="math">&theta;<sub><i>c</i></sub> = 48,7&deg;</span>). <em>Ripple</em> de chaveamento de apenas <span class="math">0,216 A (1,0%)</span>, porém o <em>cusp</em> severo trava o PSIM em <strong>FP = 0,919</strong> e <strong>THD = 24,11%</strong>.</li>
+        <li><strong><i>L<sub>d</sub></i> = 2 mH (Desbloqueio intermediário):</strong> <span class="math">&omega;<sub><i>s</i></sub><i>L<sub>d</sub></i><span class="hat"><i>I</i></span><sub><i>L</i></sub> = 16,48 V &ll; 155,56 V</span> (<span class="math">&theta;<sub><i>c</i></sub> = 6,50&deg;</span>). O <em>ripple</em> sobe para <span class="math">2,16 A (9,9%)</span>, mas o <em>cusp</em> cai em ~10&times;; no PSIM do grupo alcançou <strong>FP = 0,99998</strong> e <strong>THD = 1,68%</strong>.</li>
+        <li><strong><i>L<sub>d</sub></i> = 1 mH (Ótimo prático — Eq. 5.6):</strong> <span class="math">&omega;<sub><i>s</i></sub><i>L<sub>d</sub></i><span class="hat"><i>I</i></span><sub><i>L</i></sub> = 8,24 V &ll; 155,56 V</span> (<span class="math">&theta;<sub><i>c</i></sub> = 3,26&deg;</span>), reduzindo ainda mais a distorção de cruzamento por zero com <em>ripple</em> máximo de <span class="math">4,32 A (19,8%)</span> e <strong>FP = 0,99997 / THD = 1,09%</strong> medidos no PSIM. Abaixo de <span class="math">1 mH</span> (ex.: <span class="math">0,7 mH</span> ou <span class="math">0,5 mH</span>), o <em>ripple</em> de chaveamento passa a dominar e o THD total volta a subir (<span class="math">1,15%</span> e <span class="math">1,51%</span> em <span class="math">&Delta;<i>t</i> = 1 &mu;s</span>).</li>
+      </ul>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header"><span class="step-num">Etapa C</span> Recálculo Analítico do Controlador de Corrente PI-CPO para <i>L<sub>d</sub></i> = 2 mH e <i>L<sub>d</sub></i> = 1 mH</div>
+      <p>
+        Ao alterar <span class="math"><i>L<sub>d</sub></i></span>, a planta <span class="math"><i>G<sub>i</sub></i>(<i>s</i>) = (1/<i>L<sub>d</sub></i>)/(<i>s</i> + <i>r<sub>L</sub></i>/<i>L<sub>d</sub></i>)</span> muda de polo e de ganho, obrigando a recalcular o PI-CPO exatamente pelas <strong>Eqs. (4.6), (4.8) e (4.9)</strong> do Quesito 3! Para que a malha de corrente acompanhe o degrau rápido de inclinação logo após o cruzamento por zero (em ~<span class="math">3&deg;</span> a <span class="math">6&deg;</span>, equivalentes a <span class="math">140</span>–<span class="math">280 &mu;s</span>), adota-se um tempo de acomodação mais ágil: <span class="math"><strong><i>T<sub>si</sub></i> = 100 &mu;s</strong></span> (<span class="math">2 <i>T<sub>sw</sub></i></span>) para <span class="math">2 mH</span> e <span class="math"><strong><i>T<sub>si</sub></i> = 50 &mu;s</strong></span> (<span class="math">1 <i>T<sub>sw</sub></i></span>) para <span class="math">1 mH</span>:
+      </p>
+      <div class="eq-box result">
+        <div class="eq-content">
+          <span>
+            <strong>Para <i>L<sub>d</sub></i> = 2 mH:</strong> &nbsp;
+            <i>T<sub>ii,CP</sub></i> = <span class="frac"><span class="num">0,002</span><span class="den">0,5</span></span> = 0,004 s &nbsp;|&nbsp;
+            <i>K<sub>pi,CP</sub></i> = <span class="frac"><span class="num">4 &middot; 0,002</span><span class="den">100 &mu;s</span></span> = 80
+            &nbsp;&rArr;&nbsp;
+            <strong>PI-CPO: <i>K<sub>pi</sub></i> = 40 , <i>T<sub>ii</sub></i> = 0,002 s</strong>
+          </span>
+        </div>
+        <span class="eq-num">(Eq. 5.7)</span>
+      </div>
+      <div class="eq-box result">
+        <div class="eq-content">
+          <span>
+            <strong>Para <i>L<sub>d</sub></i> = 1 mH (com <i>T<sub>si</sub></i> = 50 &mu;s = 1 <i>T<sub>sw</sub></i>):</strong> &nbsp;
+            <i>T<sub>ii,CP</sub></i> = <span class="frac"><span class="num">0,001</span><span class="den">0,5</span></span> = 0,002 s &nbsp;|&nbsp;
+            <i>K<sub>pi,CP</sub></i> = <span class="frac"><span class="num">4 &middot; 0,001</span><span class="den">50 &mu;s</span></span> = 80
+            &nbsp;&rArr;&nbsp;
+            <strong>PI-CPO: <i>K<sub>pi</sub></i> = 40 , <i>T<sub>ii</sub></i> = 0,001 s</strong>
+          </span>
+        </div>
+        <span class="eq-num">(Eq. 5.8)</span>
+      </div>
+      <p style="margin-bottom:0; font-size:0.93rem; color:var(--muted)">
+        <em>Nota de modelagem (transparência técnica):</em> Assim como no Slide 22 do Cap. IX (<span class="math"><i>K<sub>pi</sub></i> = 88</span>), a Eq. (4.4) modela a saída do modulador PWM como unitária frente ao controle. Como na prática a ponte chaveia <span class="math"><i>V<sub>d</sub></i> = 350 V</span>, ganhos <span class="math"><i>K<sub>pi</sub></i></span> da ordem de <span class="math">20</span> a <span class="math">80</span> fazem o sinal de controle excursionar rápido dentro do comparador PWM (saturando entre <span class="math">0</span> e <span class="math">1</span> em modo quase deslizante quando <span class="math">&Delta;<i>t</i> = 1 &mu;s</span>), o que reduz ainda mais a distorção harmônica aparente. Mesmo usando o critério mais conservador <span class="math"><i>T<sub>si</sub></i> = 500 &mu;s</span> (<span class="math"><i>K<sub>pi</sub></i> = 4</span>, <span class="math"><i>T<sub>ii</sub></i> = 0,001 s</span> para <span class="math">1 mH</span>), a simulação mantém <span class="math"><i>FP</i> = 0,99994</span> e <span class="math"><i>THD<sub>i</sub></i> = 1,02%</span>.
+      </p>
+    </div>
+
+    <h3>5.3. Resultados Consolidados (Medições no PSIM + Verificação Numérica)</h3>
+    <p>
+      A tabela a seguir reúne o histórico real de medições obtidas pelo grupo no <strong>PSIM / SimView</strong> (janelas exatas de ciclos inteiros de <span class="math">60 Hz</span> em regime permanente) e o ponto ótimo calculado para <span class="math"><i>L<sub>d</sub></i> = 1 mH</span>:
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Cenário de Simulação</th>
+          <th><i>L<sub>d</sub></i> / <i>C</i></th>
+          <th>PI Tensão (<i>K<sub>pv</sub></i> , <i>T<sub>iv</sub></i>)</th>
+          <th>PI Corrente (<i>K<sub>pi</sub></i> , <i>T<sub>ii</sub></i>)</th>
+          <th>Fator de Potência (<i>FP</i>)</th>
+          <th><i>THD<sub>i</sub></i></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Circuito Original de Vocês</strong> (<code class="param">resultados.png</code>)</td>
+          <td>20 mH / 800 &mu;F</td>
+          <td>3,20 / 0,02882 s</td>
+          <td>160 / 0,040 s</td>
+          <td><span class="badge-wrong">~0,85 – 0,90</span></td>
+          <td><span class="badge-wrong">&gt; 38% ( triangular )</span></td>
+        </tr>
+        <tr>
+          <td><strong>Quesito 4 (Ganhos Nominais Grupo 8, <i>T<sub>sv</sub></i> = 10 ms)</strong></td>
+          <td>20 mH / 800 &mu;F</td>
+          <td>0,32 / 0,05765 s</td>
+          <td>80 / 0,020 s</td>
+          <td>~0,96 (sim. numérica)</td>
+          <td>~20,6%</td>
+        </tr>
+        <tr>
+          <td><strong>Quesito 5 — Só PIs (<i>L<sub>d</sub></i> = 20 mH fixo, medido no PSIM)</strong></td>
+          <td>20 mH / 800 &mu;F</td>
+          <td><strong>0,015 / 0,05765 s</strong></td>
+          <td><strong>80 / 0,020 s</strong></td>
+          <td><span class="badge-wrong">0,919 (&lt; 0,98)</span></td>
+          <td><span class="badge-wrong">24,11% (<em>cusp</em> 20 mH)</span></td>
+        </tr>
+        <tr class="highlight-row">
+          <td><strong>Quesito 5 — Com <i>L<sub>d</sub></i> = 2 mH (medido no PSIM do grupo)</strong></td>
+          <td><strong>2 mH</strong> / 800 &mu;F</td>
+          <td><strong>0,015 / 0,05765 s</strong></td>
+          <td><strong>40 / 0,002 s</strong></td>
+          <td><span class="badge-right">0,99998 (&gt; 0,98 &#10003;)</span></td>
+          <td><strong>1,68%</strong> (0,0168 dec.)</td>
+        </tr>
+        <tr class="highlight-row">
+          <td><strong>Quesito 5 — Final com <i>L<sub>d</sub></i> = 1 mH (medido no PSIM do grupo)</strong></td>
+          <td><strong>1 mH</strong> / 800 &mu;F</td>
+          <td><strong>0,015 / 0,05765 s</strong></td>
+          <td><strong>40 / 0,001 s</strong></td>
+          <td><span class="badge-right">0,99997 (&gt; 0,98 &#10003;)</span></td>
+          <td><strong>1,09%</strong> (0,0109 dec.)<br><em>V<sub>o</sub> = 349,8 V (&Delta;4,63%)</em></td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="font-size:0.9rem; color:var(--muted)">
+      <em>Nota sobre a meta literal de 0,2% vs. Slides do Cap. IX:</em> Nos slides da disciplina, o critério <span class="math"><i>THD<sub>i</sub></i> &cong; 0,2%</span> é atingido no <strong>Slide 31</strong>, que corresponde à topologia de <strong>4 quadrantes</strong>; já para a topologia de <strong>2 quadrantes</strong>, os exemplos dos <strong>Slides 26 e 29</strong> registram <span class="math">0,55%</span> e <span class="math">0,24%</span>. No SimView, o campo <code class="param">THD</code> é exibido em formato decimal (ex.: <code class="param">1.68003e-02</code> equivale a <span class="math">1,68%</span>). Por transparência técnica, reportam-se os percentuais reais e demonstra-se na Seção 5.4 por que <span class="math">0,2%</span> não é fisicamente atingível em 2 quadrantes a <span class="math">20 kHz</span>.
+    </p>
+
+    <h3>5.4. Análise Crítica: Por Que Não Atingimos <i>THD</i> &lt; 0,2% e Como Seria Possível Alcançá-lo?</h3>
+    <p>
+      Embora o ajuste com <span class="math"><i>L<sub>d</sub></i> = 1 mH</span> atenda com ampla folga ao fator de potência (<span class="math"><i>FP</i> = 0,99997 &gt; 0,98</span>) e estabilize <span class="math"><i>V<sub>o</sub></i> &cong; 349,8 V</span> (<span class="math">341,7</span> a <span class="math">357,9 V</span>, ondulação de <span class="math">4,63% &lt; 5%</span>) e <span class="math"><i>I<sub>o</sub></i> &cong; 4,85 A</span>, o valor <span class="math"><i>THD<sub>i</sub></i> = 1,09%</span> (ou <span class="math">1,68%</span> com <span class="math">2 mH</span>) permanece acima da meta literal de <span class="math">0,2%</span>. A tabela e as deduções abaixo respondem diretamente <strong>quais mudanças poderiam ser feitas</strong>, <strong>o que cada uma alteraria</strong> e <strong>se trocar apenas para 4 quadrantes resolveria o problema</strong>:
+    </p>
+
+    <div class="callout error">
+      <span class="callout-title">❓ Pergunta-Chave: Mudar APENAS para a Topologia de 4 Quadrantes Resolveria o Problema?</span>
+      <p style="margin-top:4px; margin-bottom:0">
+        <strong>NÃO! Mudar apenas a topologia de 2 quadrantes para 4 quadrantes (ponte completa de IGBTs), mantendo o restante do projeto igual, NÃO garante <span class="math"><i>THD<sub>i</sub></i> &lt; 0,2%</span>.</strong>
+        <br><strong>1) O que a troca para 4Q resolve:</strong> Na ponte completa, mesmo no cruzamento por zero (<span class="math">|<i>v<sub>s</sub></i>| = 0</span>), o conversor pode aplicar <span class="math">+<i>V<sub>d</sub></i> = +350 V</span> (ou <span class="math">&minus;350 V</span>), superando com folga <span class="math">&omega;<sub><i>s</i></sub><i>L<sub>d</sub></i><span class="hat"><i>I</i></span><sub><i>L</i></sub> = 162,9 V &lt; 350 V</span> mesmo com <span class="math"><i>L<sub>d</sub></i> = 19,77 mH</span>. Isso elimina completamente a distorção de cruzamento por zero (<em>cusp</em>) e desbloqueia <span class="math"><i>FP</i> &rarr; 1</span> sem reduzir o indutor.
+        <br><strong>2) Por que mudar SÓ para 4Q NÃO basta para <span class="math"><i>THD</i> &lt; 0,2%</span>:</strong>
+        <br>&bull; <em>Efeito da malha de tensão:</em> se mantiver <span class="math"><i>K<sub>pv</sub></i> = 0,32</span> (Quesito 4), o <em>ripple</em> de 120 Hz no barramento CC continua injetando <span class="math"><i>THD<sub>3</sub></i> = 5,89%</span> pela <strong>Eq. (5.4)</strong> — e mesmo com <span class="math"><i>K<sub>pv</sub></i> = 0,015</span>, a parcela de 3ª harmônica (<span class="math">0,276%</span>) já excede <span class="math">0,2%</span> (simulação em 4Q resulta em <span class="math"><i>THD<sub>i</sub></i> &cong; 0,42%</span>).
+        <br>&bull; <em>Efeito da modulação PWM (Bipolar vs. Unipolar):</em> em 4Q com <span class="math"><i>L<sub>d</sub></i> = 19,77 mH</span> e <span class="math"><i>f<sub>sw</sub></i> = 20 kHz</span>, se a ponte operar com <strong>PWM Bipolar</strong> (dois níveis <span class="math">&plusmn;<i>V<sub>d</sub></i></span>), a ondulação pico a pico é <span class="math">&Delta;<i>I<sub>L,bip</sub></i> = <i>V<sub>d</sub></i> / (2 <i>L<sub>d</sub></i> <i>f<sub>sw</sub></i>) = 350 / (2 &middot; 0,01977 &middot; 20.000) = <strong>0,443 A</strong></span> (<span class="math">2,03%</span> de <span class="math"><span class="hat"><i>I</i></span><sub><i>L</i></sub></span>), gerando por si só um ruído de chaveamento <span class="math"><i>THD<sub>sw,bip</sub></i> = <strong>0,68% &gt; 0,2%</strong></span>! Apenas com <strong>PWM Unipolar</strong> (três níveis <span class="math">+<i>V<sub>d</sub></i>, 0, &minus;<i>V<sub>d</sub></i></span>, frequência efetiva dobrada para <span class="math">40 kHz</span>), a ondulação cai 4&times; para <span class="math">&Delta;<i>I<sub>L,uni</sub></i> = <i>V<sub>d</sub></i> / (8 <i>L<sub>d</sub></i> <i>f<sub>sw</sub></i>) = <strong>0,111 A</strong></span> (<span class="math">0,51%</span>) e <span class="math"><i>THD<sub>sw,uni</sub></i> = <strong>0,176%</strong></span>.
+        <br><strong>3) Condição completa em 4Q para bater <span class="math"><i>THD</i> &lt; 0,2%</span>:</strong> É necessário combinar <strong>(i) Topologia 4Q</strong> + <strong>(ii) PWM Unipolar</strong> (<span class="math"><i>THD<sub>sw</sub></i> = 0,176%</span>) + <strong>(iii) Malha de tensão lenta com <span class="math"><i>K<sub>pv</sub></i> &le; 0,005</span></strong> (<span class="math"><i>THD<sub>3</sub></i> &le; 0,092%</span>), obtendo <span class="math"><i>THD<sub>total</sub></i> &cong; &radic;(0,176<sup>2</sup> + 0,092<sup>2</sup>) = <strong>0,199% &lt; 0,2%</strong></span> (com <span class="math">&tau;<sub><i>v,real</i></sub> &cong; 0,72 s</span>).
+      </p>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Mudança Possível</th>
+          <th>O Que Altera no Funcionamento / Cálculos</th>
+          <th>Atinge <i>FP</i> &gt; 0,98 e <i>THD</i> &lt; 0,2%?</th>
+          <th>Custo / Efeito Colateral</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Manter 2Q + <i>L<sub>d</sub></i> = 20 mH e ajustar só PIs</strong></td>
+          <td>Reduz <span class="math"><i>K<sub>pv</sub></i></span> para <span class="math">0,015</span> (ou <span class="math">0,0064</span>); elimina 3º harmônico da malha de tensão, mas <span class="math">&omega;<sub><i>s</i></sub><i>L<sub>d</sub></i><span class="hat"><i>I</i></span><sub><i>L</i></sub> = 164,8 V &gt; 155,6 V</span> permanece.</td>
+          <td><span class="badge-wrong">Não</span> (<i>FP</i> = 0,919, <i>THD</i> = 24,1%)</td>
+          <td><em>Cusp distortion</em> severo de <span class="math">48,7&deg;</span> e tempo de estabilização lento em <span class="math"><i>V<sub>o</sub></i></span>.</td>
+        </tr>
+        <tr>
+          <td><strong>2. Manter 2Q + reduzir <i>L<sub>d</sub></i> = 1 mH + recalcular PI-CPO</strong></td>
+          <td>Reduz queda indutiva para <span class="math">8,24 V</span> (<span class="math">&theta;<sub><i>c</i></sub> = 3,26&deg;</span>) e recalcula corrente para <span class="math">40 / 0,001 s</span>.</td>
+          <td><strong>Parcial:</strong> <i>FP</i> = 0,99997 &#10003;, <i>THD</i> = 1,09% (PSIM)</td>
+          <td><em>Ripple</em> de chaveamento sobe para <span class="math">19,8%</span> (&gt; 1% do Q1); abaixo de <span class="math">1 mH</span> o <em>ripple</em> volta a piorar o THD.</td>
+        </tr>
+        <tr>
+          <td><strong>3. Em 2Q, baixar <i>L<sub>d</sub></i> (&le; 0,45 mH) e subir muito <i>f<sub>sw</sub></i></strong></td>
+          <td>Com <span class="math"><i>L<sub>d</sub></i> = 0,45 mH</span>, <span class="math">&theta;<sub><i>c</i></sub> = 1,47&deg;</span> (<span class="math"><i>THD<sub>cusp</sub></i> &cong; 0,15%</span>). Para manter <span class="math"><i>THD<sub>sw</sub></i> &le; 0,1%</span>, exige-se <span class="math"><i>f<sub>sw</sub></i> &ge; 2,86 MHz</span>.</td>
+          <td><span class="badge-right">Sim (teórico)</span></td>
+          <td><strong>Inviável com IGBTs</strong> (<span class="math"><i>f<sub>sw</sub></i></span> limitado a ~20–30 kHz por perdas de comutação); exigiria GaN/SiC.</td>
+        </tr>
+        <tr>
+          <td><strong>4. Adicionar filtro passa-baixas LC na entrada CA (em 2Q)</strong></td>
+          <td>Atenua componentes em torno de <span class="math">20 kHz</span> (permitindo <span class="math"><i>L<sub>d</sub></i> = 0,5 mH</span> sem vazar <em>ripple</em> para <span class="math"><i>i<sub>s</sub></i></span>).</td>
+          <td><strong>Parcial:</strong> <i>THD</i> cai para ~0,3–0,4%</td>
+          <td>Não remove harmônicas baixas (3ª, 5ª, 7ª) do <em>cusp</em>; capacitor de entrada adianta fase e degrada <i>FP</i> em carga leve.</td>
+        </tr>
+        <tr>
+          <td><strong>5. Aumentar <i>C</i> do barramento (ex.: 800 &mu;F &rarr; 3200 &mu;F)</strong></td>
+          <td>Reduz <span class="math">&Delta;<i>V<sub>C</sub></i></span> em 4&times; (<span class="math">8,05 V &rarr; 2,01 V</span>), permitindo <span class="math"><i>K<sub>pv</sub></i></span> 4&times; maior para o mesmo <span class="math"><i>THD<sub>3</sub></i></span> (resposta mais rápida).</td>
+          <td><span class="badge-wrong">Não em 2Q</span></td>
+          <td>Melhora a dinâmica de <span class="math"><i>V<sub>o</sub></i></span>, mas não altera o bloqueio de <span class="math"><i>di/dt</i></span> no cruzamento por zero em 2Q.</td>
+        </tr>
+        <tr>
+          <td><strong>6. Trocar SÓ para 4Q (mantendo <i>K<sub>pv</sub></i> = 0,32 ou PWM Bipolar)</strong></td>
+          <td>Ponte completa elimina o <em>cusp</em> (<span class="math">&pm;350 V</span> disponíveis), mantendo <span class="math"><i>L<sub>d</sub></i> = 19,77 mH</span>.</td>
+          <td><span class="badge-wrong">Não</span> (<i>THD</i> &ge; 0,7%–5,9%)</td>
+          <td>Dobra chaves ativas (4 IGBTs); ainda sofre 3º harmônico de <span class="math"><i>K<sub>pv</sub></i></span> e/ou <em>ripple</em> bipolar de <span class="math">0,68%</span>.</td>
+        </tr>
+        <tr class="highlight-row">
+          <td><strong>7. Trocar para 4Q + PWM Unipolar + <i>K<sub>pv</sub></i> &le; 0,005</strong></td>
+          <td>4Q elimina o <em>cusp</em>; Unipolar reduz <em>ripple</em> para <span class="math">0,176%</span>; <span class="math"><i>K<sub>pv</sub></i> = 0,005</span> limita 3º harmônico a <span class="math">0,092%</span>.</td>
+          <td><span class="badge-right">Sim! (<i>FP</i> &cong; 1,000, <i>THD</i> &lt; 0,2%)</span></td>
+          <td>Muda a topologia do grupo (exige 4 IGBTs + modulador unipolar a 40 kHz efetivos) e <span class="math">&tau;<sub><i>v</i></sub> &cong; 0,72 s</span>.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Comparação Gráfica Vetorial Real (Simulada por EDO) -->
+    <div class="two-col">
+      <div class="fig-box" style="margin:10px 0">
+        <svg viewBox="0 0 600 310" width="100%">
+          <rect x="45" y="20" width="530" height="175" fill="#fff" stroke="#cbd5e1"/>
+          <line x1="45" y1="110" x2="575" y2="110" stroke="#94a3b8" stroke-dasharray="4,4"/>
+          <text x="52" y="38" font-size="12" font-weight="bold" fill="#b91c1c">ANTES (Seu Circuito Atual): Is Triangular (34 A) + Degrau</text>
+          <polyline fill="none" stroke="#94a3b8" stroke-width="1.5" points="50.0,175.8 56.2,169.3 62.5,159.8 68.7,147.8 75.0,133.8 81.2,118.7 87.4,103.1 93.7,87.8 99.9,73.7 106.2,61.4 112.4,51.6 118.6,44.8 124.9,41.3 131.1,41.3 137.4,44.8 143.6,51.6 149.8,61.4 156.1,73.7 162.3,87.8 168.6,103.1 174.8,118.7 181.0,133.8 187.3,147.8 193.5,159.8 199.8,169.3 206.0,175.8 212.2,178.9 218.5,178.5 224.7,174.6 231.0,167.4 237.2,157.3 243.4,144.8 249.7,130.5 255.9,115.2 262.2,99.6 268.4,84.5 274.6,70.8 280.9,59.0 287.1,49.8 293.4,43.7 299.6,41.0 305.8,41.8 312.1,46.0 318.3,53.6 324.6,64.0 330.8,76.7 337.0,91.1 343.3,106.5 349.5,122.1 355.8,137.1 362.0,150.6 368.2,162.1 374.5,171.0 380.7,176.7 387.0,179.1 393.2,177.9 399.4,173.3 405.7,165.4 411.9,154.7 418.2,141.8 424.4,127.2 430.6,111.7 436.9,96.2 443.1,81.4 449.4,68.0 455.6,56.7 461.8,48.2 468.1,42.8 474.3,40.9 480.6,42.4 486.8,47.4 493.0,55.6 499.3,66.6 505.5,79.8 511.8,94.5 518.0,110.0 524.2,125.5 530.5,140.2 536.7,153.4 543.0,164.4 549.2,172.6 555.4,177.6 561.7,179.1 567.9,177.2"/>
+          <polyline fill="none" stroke="#15803d" stroke-width="2.2" points="50.0,154.0 54.2,152.7 60.4,147.0 66.6,139.6 72.9,130.8 79.1,121.0 83.3,114.3 85.4,108.1 91.6,107.3 97.8,104.7 104.1,100.5 110.3,94.9 116.6,88.3 122.8,81.1 129.0,73.6 135.3,66.3 137.4,63.9 143.6,68.2 149.8,74.6 156.1,82.7 162.3,92.1 168.6,102.1 170.6,105.5 172.7,113.3 179.0,114.3 185.2,117.0 191.4,121.4 197.7,127.0 203.9,133.7 210.2,140.9 216.4,148.4 222.6,155.6 224.7,157.2 231.0,152.4 237.2,145.7 243.4,137.4 249.7,128.0 255.9,117.9 258.0,114.4 260.1,105.6 266.3,104.4 272.6,101.5 278.8,97.0 285.0,91.3 291.3,84.6 297.5,77.3 303.8,69.9 310.0,62.7 312.1,62.3 318.3,67.3 324.6,74.2 330.8,82.6 337.0,92.2 343.3,102.3 345.4,115.3 351.6,116.0 357.8,118.5 364.1,122.7 370.3,128.2 376.6,134.7 382.8,141.8 389.0,149.2 395.3,156.5 397.4,158.8 403.6,154.8 409.8,148.3 416.1,140.1 422.3,130.8 428.6,120.7 430.6,117.3 432.7,104.0 439.0,103.1 445.2,100.4 451.4,96.1 457.7,90.5 463.9,83.9 470.2,76.7 476.4,69.3 482.6,62.2 484.7,60.4 491.0,65.2 497.2,71.9 503.4,80.2 509.7,89.7 515.9,99.8 518.0,103.3 520.1,116.7 526.3,117.8 532.6,120.6 538.8,125.0 545.0,130.8 551.3,137.4 557.5,144.6 563.8,152.0 567.9,156.8"/>
+          <!-- Vo sawtooth -->
+          <rect x="45" y="205" width="530" height="90" fill="#fff" stroke="#cbd5e1"/>
+          <text x="52" y="221" font-size="12" font-weight="bold" fill="#b91c1c">Vo: Dente de Serra Severo (~38 Vpp)</text>
+          <polyline fill="none" stroke="#dc2626" stroke-width="2" points="50.0,285.0 62.5,265.0 81.2,253.0 106.2,265.0 137.4,278.0 156.1,250.0 172.7,246.0 199.8,262.0 222.6,274.8 239.3,252.8 255.9,244.4 285.0,256.3 310.0,265.8 326.6,243.5 343.3,236.0 372.4,248.5 397.4,258.2 414.0,235.5 430.6,228.9 459.8,241.8 484.7,251.3 501.4,228.7 518.0,223.0 547.1,236.3 567.9,244.9"/>
+        </svg>
+        <div class="fig-caption"><strong>(a) Antes:</strong> Saturação do IGBT gera corrente triangular e dente-de-serra em <i>V<sub>o</sub></i>.</div>
+      </div>
+
+      <div class="fig-box" style="margin:10px 0">
+        <svg viewBox="0 0 600 310" width="100%">
+          <rect x="45" y="20" width="530" height="175" fill="#fff" stroke="#cbd5e1"/>
+          <line x1="45" y1="110" x2="575" y2="110" stroke="#94a3b8" stroke-dasharray="4,4"/>
+          <text x="52" y="38" font-size="12" font-weight="bold" fill="#15803d">DEPOIS (Corrigido): Is Senoidal em Fase com Vs (FP = 0,9998)</text>
+          <polyline fill="none" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5,3" points="50.0,110.0 56.2,94.5 62.5,79.8 68.7,66.6 75.0,55.6 81.2,47.4 87.4,42.4 93.7,40.9 99.9,42.8 106.2,48.2 112.4,56.7 118.6,68.0 124.9,81.4 131.1,96.2 137.4,111.7 143.6,127.2 149.8,141.8 156.1,154.7 162.3,165.4 168.6,173.3 174.8,177.9 181.0,179.1 187.3,176.7 193.5,171.0 199.8,162.1 206.0,150.6 212.2,137.1 218.5,122.1 224.7,106.5 231.0,91.1 237.2,76.7 243.4,64.0 249.7,53.6 255.9,46.0 262.2,41.8 268.4,41.0 274.6,43.7 280.9,49.8 287.1,59.0 293.4,70.8 299.6,84.5 305.8,99.6 312.1,115.2 318.3,130.5 324.6,144.8 330.8,157.3 337.0,167.4 343.3,174.6 349.5,178.5 355.8,178.9 362.0,175.8 368.2,169.3 374.5,159.8 380.7,147.8 387.0,133.8 393.2,118.7 399.4,103.1 405.7,87.8 411.9,73.7 418.2,61.4 424.4,51.6 430.6,44.8 436.9,41.3 443.1,41.3 449.4,44.8 455.6,51.6 461.8,61.4 468.1,73.7 474.3,87.8 480.6,103.1 486.8,118.7 493.0,133.8 499.3,147.8 505.5,159.8 511.8,169.3 518.0,175.8 524.2,178.9 530.5,178.5 536.7,174.6 543.0,167.4 549.2,157.3 555.4,144.8 561.7,130.5 567.9,115.2"/>
+          <polyline fill="none" stroke="#15803d" stroke-width="2.2" points="50.0,110.0 56.2,101.1 62.5,91.5 68.7,83.5 75.0,77.0 81.2,72.1 87.4,69.2 93.7,68.3 99.9,69.6 106.2,73.2 112.4,78.0 118.6,85.0 124.9,92.9 131.1,101.8 137.4,110.2 143.6,120.7 149.8,129.4 156.1,137.2 162.3,143.8 168.6,148.2 174.8,150.9 181.0,151.6 187.3,150.0 193.5,146.6 199.8,141.2 206.0,134.2 212.2,126.2 218.5,117.3 224.7,109.5 231.0,98.1 237.2,89.4 243.4,81.8 249.7,75.8 255.9,71.4 262.2,68.8 268.4,68.6 274.6,70.4 280.9,74.0 287.1,79.5 293.4,86.4 299.6,94.8 305.8,103.7 312.1,111.0 318.3,122.8 324.6,131.4 330.8,138.8 337.0,144.9 343.3,149.2 349.5,150.0 355.8,151.5 362.0,149.6 368.2,145.5 374.5,139.7 380.7,132.6 387.0,124.4 393.2,115.3 399.4,108.2 405.7,96.1 411.9,87.8 418.2,80.4 424.4,74.6 430.6,70.7 436.9,68.5 443.1,68.8 449.4,70.9 455.6,75.2 461.8,81.0 468.1,88.3 474.3,96.6 480.6,105.7 486.8,112.9 493.0,124.7 499.3,133.2 505.5,140.2 511.8,146.0 518.0,149.8 524.2,151.4 530.5,151.0 536.7,148.7 543.0,144.4 549.2,138.3 555.4,130.7 561.7,122.2 567.9,113.2"/>
+          <!-- Vo clean 120Hz -->
+          <rect x="45" y="205" width="530" height="90" fill="#fff" stroke="#cbd5e1"/>
+          <line x1="45" y1="208" x2="575" y2="208" stroke="#94a3b8" stroke-dasharray="3,3"/>
+          <text x="52" y="226" font-size="12" font-weight="bold" fill="#15803d">Vo: Estabilizado em 350 V com Ondulação Senoidal Suave (120 Hz)</text>
+          <polyline fill="none" stroke="#16a34a" stroke-width="2" points="50.0,247.9 56.2,251.0 62.5,253.7 68.7,255.3 75.0,255.4 81.2,254.2 87.4,251.7 93.7,248.7 99.9,245.6 106.2,243.0 112.4,241.6 118.6,241.5 124.9,242.8 131.1,245.2 137.4,248.2 143.6,251.4 149.8,253.9 156.1,255.3 162.3,255.3 168.6,253.9 174.8,251.4 181.0,248.3 187.3,245.2 193.5,242.8 199.8,241.5 206.0,241.6 212.2,243.0 218.5,245.5 224.7,248.5 231.0,251.7 237.2,254.1 243.4,255.4 249.7,255.2 255.9,253.6 262.2,251.0 268.4,247.9 274.6,244.8 280.9,242.6 287.1,241.4 293.4,241.6 299.6,243.2 305.8,245.8 312.1,248.9 318.3,251.9 324.6,254.3 330.8,255.4 337.0,255.1 343.3,253.4 349.5,250.7 355.8,247.5 362.0,244.5 368.2,242.3 374.5,241.3 380.7,241.7 387.0,243.4 393.2,246.0 399.4,249.2 405.7,252.2 411.9,254.4 418.2,255.4 424.4,254.9 430.6,253.1 436.9,250.3 443.1,247.1 449.4,244.2 455.6,242.1 461.8,241.3 468.1,241.8 474.3,243.6 480.6,246.4 486.8,249.5 493.0,252.5 499.3,254.6 505.5,255.3 511.8,254.8 518.0,252.8 524.2,249.9 530.5,246.7 536.7,243.9 543.0,241.9 549.2,241.2 555.4,241.9 561.7,243.8 567.9,246.7"/>
+        </svg>
+        <div class="fig-caption"><strong>(b) Depois:</strong> Corrente senoidal em fase com a rede e ondulação suave de 120 Hz.</div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO 6: DIAGNÓSTICO DO CIRCUITO DO ALUNO -->
+    <!-- ===================================================================== -->
+    <h2 id="sec6"><span class="sec-badge">DIAGNÓSTICO</span> O Que Você Errou no Circuito PSIM e Como Corrigir</h2>
+
+    <p>
+      Analisando minuciosamente o esquemático com valores (<code class="param">circuito_com_valores.png</code>) e as curvas geradas no SimView (<code class="param">resultados.png</code>), identificamos <strong>todos os erros</strong> que causaram a corrente triangular de 35 A, o dente-de-serra gigante na tensão de saída e a meia-onda em <code class="param">V1</code>. Veja primeiro o que vocês acertaram e, em seguida, cada erro explicado:
+    </p>
+
+    <div class="callout ok">
+      <span class="callout-title">&#10003; O que vocês JÁ acertaram no circuito!</span>
+      <ul style="margin:6px 0 0">
+        <li><strong>Fonte CA (<code class="param">V1</code>):</strong> <code class="param">Peak Amplitude = 155.56</code> (<span class="math">110&radic;2</span>) e <code class="param">Frequency = 60</code> estão certíssimos!</li>
+        <li><strong>Topologia de potência, carga e normalização:</strong> Ponte de 4 diodos, <code class="param">rL = 0.5</code>, carga <code class="param">Ro = 72.06</code>, bloco módulo <code class="param">|x|</code>, ganho de sincronismo <code class="param">K = 1/155.56</code>, sinais <code class="param">+</code> e <code class="param">-</code> dos dois somadores e portadora triangular (<code class="param">1</code> Vpp, <code class="param">20000</code> Hz, <code class="param">0.5</code>) estão todos conectados na polaridade certa!</li>
+      </ul>
+    </div>
+
+    <div class="two-col">
+      <div class="fig-box">
+        <img src="circuito_com_valores.png" alt="Circuito montado pelo grupo com valores">
+        <div class="fig-caption"><strong>Figura 6.1:</strong> Seu circuito atual (<code class="param">circuito_com_valores.png</code>).</div>
+      </div>
+      <div class="fig-box">
+        <img src="resultados.png" alt="Resultados obtidos com erro no SimView">
+        <div class="fig-caption"><strong>Figura 6.2:</strong> Suas formas de onda atuais (<code class="param">resultados.png</code>).</div>
+      </div>
+    </div>
+
+    <!-- LISTA FORENSE DOS ERROS -->
+    <div class="callout error">
+      <span class="callout-title">❌ ERRO 1 (O Mais Grave!): Ganho <code class="param">3.2</code> no PI de Tensão (Erro de Casa Decimal de 10&times;) + Inversão entre PI-CP e PI-CPO!</span>
+      <p style="margin-top:4px">
+        Olhe para a tabela do <strong>Grupo 8</strong>: <code class="param">Controle (Tensão. + Corr.) = PI-CP + PI-CPO</code>.
+        <br>1) <strong>Vocês inverteram os métodos!</strong> Aplicaram a divisão por 2 do <code class="param">PI-CPO</code> na constante de tempo da <strong>Tensão</strong> (<span class="math"><i>R<sub>o</sub>C</i> / 2 = 0,05765 / 2 = <strong>0,02882</strong></span>) e deixaram o PI de <strong>Corrente</strong> sem ajuste fino (<code class="param">160</code> e <code class="param">40m</code>, que é o <code class="param">PI-CP</code> puro!). No Grupo 8 é o contrário: <strong>Tensão é PI-CP</strong> (<code class="param">0.05765</code>) e <strong>Corrente é PI-CPO</strong> (<code class="param">80</code> e <code class="param">20m</code>)!
+        <br>2) <strong>Erro de vírgula de 10&times; (ou 20&times;) no ganho <code class="param">3.2</code>:</strong> Ao calcular <span class="math"><i>K<sub>pv</sub></i> = 4<i>C</i> / <i>T<sub>sv</sub></i></span> com <span class="math"><i>C</i> = 800 &mu;F</span> e <span class="math"><i>T<sub>sv</sub></i> = 10 ms = 0,01 s</span>, a conta dá <span class="math">4 &times; 0,0008 / 0,01 = <strong>0,32</strong></span> — mas vocês dividiram por <code class="param">0.001</code> (1 ms!) e colocaram <strong><code class="param">3.2</code></strong>! Esse ganho <code class="param">3.2</code> é gigantesco: qualquer queda de 10 V no capacitor faz o PI mandar +32 A extras de referência, travando o IGBT 100% fechado durante 6 ms de cada semiciclo (enquanto <span class="math"><i>V<sub>o</sub></i></span> despenca em linha reta) e abrindo de vez nos 2 ms finais (gerando o dente-de-serra de 38 V e o pico triangular de 35 A!). E para o Quesito 5 (baixo THD), <span class="math"><i>K<sub>pv</sub></i></span> deve ser ainda menor (<code class="param">0.015</code>)!
+      </p>
+    </div>
+
+    <div class="callout error">
+      <span class="callout-title">❌ ERRO 2: Bloco Limitador logo após o PI de Tensão (Causando Saturação e <i>Integrator Windup</i>)</span>
+      <p style="margin-top:4px; margin-bottom:0">
+        Repare no Slide 21 do Cap. IX do professor: <strong>não há bloco limitador na saída do PI de tensão</strong>! O bloco <code class="param">PI</code> do PSIM não possui <em>anti-windup</em> quando você coloca um limitador externo na frente dele. Como vocês colocaram um limitador ali (provavelmente limitado perto de ~25 A), na partida o integrador carrega demais e trava no teto, impedindo até que a tensão média chegue a 350 V (repare em <code class="param">resultados.png</code> que a média de <code class="param">Vo</code> ficou abaixo de 350 V!). <strong>Solução:</strong> Remova esse limitador após o PI de tensão (ou, se quiser mantê-lo apenas por segurança, configure <code class="param">Lower Limit = 0</code> e <code class="param">Upper Limit = 60</code>).
+      </p>
+    </div>
+
+    <div class="callout error">
+      <span class="callout-title">❌ ERRO 3: Limitador da Malha de Corrente em <code class="param">[0.02 , 0.98]</code> em vez de <code class="param">[0 , 1]</code></span>
+      <p style="margin-top:4px; margin-bottom:0">
+        Como sua onda triangular vai de <code class="param">0</code> a <code class="param">1</code> V (<code class="param">Vpeak-peak = 1</code>, <code class="param">DC Offset = 0</code>), colocar <code class="param">Lower Limit = 0.02</code> impede que o IGBT desligue completamente (<span class="math"><i>d</i> = 0</span>) quando a corrente passa da referência, e <code class="param">Upper Limit = 0.98</code> impede <span class="math"><i>d</i> = 1</span> nos cruzamentos por zero. Mude para <code class="param">Lower Limit = 0</code> e <code class="param">Upper Limit = 1</code>.
+      </p>
+    </div>
+
+    <div class="callout warn">
+      <span class="callout-title">⚠️ ERRO 4 (Instrumentação): Por que o gráfico <code class="param">V1</code> deu Meia-Onda se a Ponte é de Onda Completa?</span>
+      <p style="margin-top:4px; margin-bottom:0">
+        A ponte de diodos de vocês está ligada <strong>corretamente</strong>! O motivo de <code class="param">V1</code> aparecer como meia-onda em <code class="param">resultados.png</code> é que o medidor redondo <code class="param">V</code> de 1 pino no topo da ponte mede a tensão daquele ponto <strong>em relação ao TERRA</strong> (que está no fio de baixo da fonte CA <code class="param">Vs</code>!). No semiciclo negativo (<span class="math"><i>v<sub>s</sub></i> &lt; 0</span>), o diodo superior direito conduz e conecta o topo da ponte exatamente ao fio inferior da fonte CA (<span class="math">0 V</span> = terra!), enquanto a barra inferior da ponte vai para <span class="math">&minus;155,56 V</span>! A diferença entre topo e fundo da ponte continua sendo <span class="math">0 &minus; (&minus;155,56) = +155,56 V</span> (onda completa), mas o pino único vê <span class="math">0 V</span>!
+        <br><strong>Solução no PSIM:</strong> Apague aquele <code class="param">V</code> de 1 pino no topo da ponte e coloque um <strong>Voltage Probe (node-to-node)</strong> (aquele medidor <code class="param">V</code> de <strong>2 pinos</strong>) entre o fio positivo (topo da ponte) e o fio negativo (fundo da ponte). Na hora aparecerá a onda completa retificada perfeita!
+      </p>
+    </div>
+
+    <div class="callout warn">
+      <span class="callout-title">⚠️ ERRO 5: Relógio da Simulação (<code class="param">Simulation Control</code>) e Limitação Física de <code class="param">20m</code> no Quesito 5</span>
+      <p style="margin-top:4px; margin-bottom:0">
+        1) Abra o reloginho (<code class="param">Simulation Control</code>) no canto superior esquerdo do PSIM e garanta: <strong><code class="param">Time Step = 1e-6</code></strong> (ou <code class="param">5e-7</code> — nunca deixe <code class="param">1e-5</code> ou maior, pois em 20 kHz o período é de 50 &mu;s!) e <strong><code class="param">Total Time = 2.5</code></strong> (ou <code class="param">3.0</code> s, pois com malha de tensão lenta para baixo THD o conversor leva ~1,5 s a 2,5 s para assentar suavemente em 350 V; simular só <code class="param">0.3</code> s corta antes do regime permanente!).
+        <br>2) Como provamos na Eq. (5.2) e na Seção 5.2, no <strong>Quesito 4</strong> você simula com <code class="param">Ld = 20m</code> (ou <code class="param">19.77m</code>), mas no <strong>Quesito 5</strong>, para eliminar o bloqueio de <em>slew-rate</em> no cruzamento por zero, reduz-se <code class="param">Ld = 2m</code> (<code class="param">PI Corrente: 40 / 0.002</code>) ou o ótimo <code class="param">Ld = 1m</code> (<code class="param">PI Corrente: 40 / 0.001</code>), mantendo a versão com <code class="param">20m</code> documentada como prova do limite físico <span class="math">&omega;<sub><i>s</i></sub><i>L<sub>d</sub></i><span class="hat"><i>I</i></span><sub><i>L</i></sub> &lt; <span class="hat"><i>V</i></span><sub><i>s</i></sub></span>!
+      </p>
+    </div>
+
+    <h3>6.1. Tabela Resumo "Antes &times; Depois" — Valores Prontos para Colocar no seu PSIM</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Componente / Bloco no PSIM</th>
+          <th>Como Está Hoje (<code class="param">circuito_com_valores.png</code>)</th>
+          <th>Como Colocar no Quesito 4 (Projeto Grupo 8)</th>
+          <th>Como Colocar no Quesito 5 (Ajustado p/ FP &gt; 0.98 e Baixo THD)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Indutor <code class="param">Ld</code> + Resistor <code class="param">rL</code></strong></td>
+          <td><code class="param">20m</code> e <code class="param">0.5</code></td>
+          <td><code class="param">19.77m</code> (ou <code class="param">20m</code>) e <code class="param">0.5</code></td>
+          <td><strong>Só PIs (limite 20m):</strong> <code class="param">20m</code> e <code class="param">0.5</code><br><strong>Desbloqueado:</strong> <code class="param">2m</code> ou <code class="param">1m</code> e <code class="param">0.5</code></td>
+        </tr>
+        <tr>
+          <td><strong>Capacitor <code class="param">C</code> e Carga <code class="param">Ro</code></strong></td>
+          <td><code class="param">800u</code> e <code class="param">72.06</code></td>
+          <td><code class="param">800u</code> (ou <code class="param">368.11u</code>) e <code class="param">72.06</code></td>
+          <td><code class="param">800u</code> e <code class="param">72.06</code></td>
+        </tr>
+        <tr class="highlight-row">
+          <td><strong>PI de Tensão</strong> (<code class="param">Gain</code> / <code class="param">Time Constant</code>)</td>
+          <td><span class="badge-wrong">3.2 / 0.02882</span></td>
+          <td><strong>p/ 800u:</strong> <code class="param">0.32</code> / <code class="param">0.05765</code><br><em>(p/ 368.11u: <code class="param">0.1472</code> / <code class="param">0.02653</code>)</em></td>
+          <td><strong>p/ 800u:</strong> <span class="badge-right">0.015 / 0.05765</span><br><em>(ou <code class="param">0.0064</code> / <code class="param">0.05765</code>)</em></td>
+        </tr>
+        <tr>
+          <td><strong>Limitador após PI de Tensão</strong></td>
+          <td><span class="badge-wrong">Ativo (travando referência)</span></td>
+          <td><strong>Remover bloco</strong> (ligar PI direto no <code class="param">&times;</code>)</td>
+          <td><strong>Remover bloco</strong> (igual ao Slide 21 do prof.)</td>
+        </tr>
+        <tr class="highlight-row">
+          <td><strong>PI de Corrente</strong> (<code class="param">Gain</code> / <code class="param">Time Constant</code>)</td>
+          <td><span class="badge-wrong">160 / 40m (PI-CP)</span></td>
+          <td><strong>p/ 20m:</strong> <span class="badge-right">80 / 20m</span> (PI-CPO)<br><em>(p/ 19.77m: <code class="param">79.08</code> / <code class="param">0.01977</code>)</em></td>
+          <td><strong>Só PIs (c/ 20m):</strong> <code class="param">80</code> / <code class="param">0.020</code><br><strong>c/ 2m:</strong> <code class="param">40</code> / <code class="param">0.002</code><br><strong>Ótimo c/ 1m:</strong> <span class="badge-right">40 / 0.001</span></td>
+        </tr>
+        <tr>
+          <td><strong>Limitador após PI de Corrente</strong></td>
+          <td><code class="param">0.02</code> a <code class="param">0.98</code></td>
+          <td><code class="param">0</code> a <code class="param">1</code></td>
+          <td><code class="param">0</code> a <code class="param">1</code></td>
+        </tr>
+        <tr>
+          <td><strong>Medidor <code class="param">V1</code> na saída da ponte</strong></td>
+          <td>Voltímetro de 1 pino (meia-onda)</td>
+          <td>Trocar por <strong>Voltage Probe (node-to-node)</strong> de 2 pinos</td>
+          <td><strong>Voltage Probe (node-to-node)</strong> de 2 pinos</td>
+        </tr>
+        <tr>
+          <td><strong>Relógio (<code class="param">Simulation Control</code>)</strong></td>
+          <td><code class="param">Total Time = 0.3</code> s</td>
+          <td><code class="param">Time Step = 1e-6</code>, <code class="param">Total Time = 1.0</code></td>
+          <td><code class="param">Time Step = 1e-6</code>, <code class="param">Total Time = 2.5</code> (medir THD no último ciclo, ex.: 2.4–2.5 s)</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+</body>
+</html>
