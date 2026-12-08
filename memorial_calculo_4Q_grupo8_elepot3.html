@@ -777,23 +777,34 @@
     </table>
 
     <div class="fig-box">
-      <div class="img-slot tall">Espaço reservado para inserção da imagem do circuito de 4 quadrantes no PSIM</div>
+      <img src="4_Quadrantes/circuito.jpg" alt="Esquemático do retificador PFC2 em 4 quadrantes no PSIM">
       <div class="fig-caption"><strong>Figura 4.1:</strong> Esquemático do retificador PFC2 em 4 quadrantes implementado no PSIM (<span class="math"><i>L<sub>d</sub></i> = 20 mH</span>, <span class="math"><i>C</i> = 1500 &mu;F</span>, controle sem <span class="math">|<i>x</i>|</span>).</div>
     </div>
 
     <div class="fig-box">
-      <div class="img-slot tall">Espaço reservado para inserção do gráfico de <i>V<sub>s</sub></i> e <i>I<sub>s</sub></i> com <i>FP</i> = 1,000 e <i>THD<sub>i</sub></i> = 0,164% (SimView)</div>
-      <div class="fig-caption"><strong>Figura 4.2:</strong> Formas de onda da tensão (<span class="math"><i>v<sub>s</sub></i></span>) e corrente de entrada (<span class="math"><i>i<sub>s</sub></i></span>) na janela de 4 ciclos (<span class="math">4,921 s</span> a <span class="math">4,987 s</span>).</div>
+      <img src="4_Quadrantes/THD_Vs_Is.jpg" alt="Formas de onda Vs e Is com FP = 1,000 e THDi = 0,164% no SimView">
+      <div class="fig-caption"><strong>Figura 4.2:</strong> Formas de onda da tensão (<span class="math"><i>v<sub>s</sub></i></span>) e corrente de entrada (<span class="math"><i>i<sub>s</sub></i></span>) em regime permanente (<span class="math"><i>FP</i> = 1,000</span> e <span class="math"><i>THD<sub>i</sub></i> = 0,164%</span>).</div>
     </div>
 
     <div class="two-col">
       <div class="fig-box" style="margin:0">
-        <div class="img-slot">Espaço reservado para gráfico de <i>V<sub>o</sub></i> (completo até 5 s e detalhamento de 3,94%)</div>
-        <div class="fig-caption"><strong>Figura 4.3:</strong> Tensão de saída estabilizada em <span class="math"><i>V<sub>o</sub></i> = 349,8 V</span> (<span class="math">&Delta;<i>V<sub>o,pp</sub></i> = 13,8 V = 3,94%</span>).</div>
+        <img src="4_Quadrantes/Vo.jpg" alt="Evolução transitória da tensão de saída Vo até 5 s">
+        <div class="fig-caption"><strong>Figura 4.3a:</strong> Evolução transitória e estabilização da tensão de saída <span class="math"><i>V<sub>o</sub></i></span> até <span class="math">5 s</span>.</div>
       </div>
       <div class="fig-box" style="margin:0">
-        <div class="img-slot">Espaço reservado para gráfico de <i>I<sub>o</sub></i> = 4,854 A em regime permanente</div>
-        <div class="fig-caption"><strong>Figura 4.4:</strong> Corrente de carga <span class="math"><i>I<sub>o</sub></i></span> oscilando entre <span class="math">4,758 A</span> e <span class="math">4,949 A</span> (<span class="math">4,854 A</span> médios).</div>
+        <img src="4_Quadrantes/Vo_ripple.png" alt="Detalhamento da ondulação de Vo em regime permanente">
+        <div class="fig-caption"><strong>Figura 4.3b:</strong> Detalhamento da ondulação de <span class="math">120 Hz</span> em <span class="math"><i>V<sub>o</sub></i></span> (<span class="math">342,87 V</span> a <span class="math">356,59 V</span>; <span class="math">&Delta;<i>V<sub>o,pp</sub></i> = 13,72 V = 3,92%</span>).</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="fig-box" style="margin:0">
+        <img src="4_Quadrantes/Io.jpeg" alt="Evolução transitória da corrente de carga Io até 5 s">
+        <div class="fig-caption"><strong>Figura 4.4a:</strong> Evolução transitória e estabilização da corrente de carga <span class="math"><i>I<sub>o</sub></i></span> até <span class="math">5 s</span>.</div>
+      </div>
+      <div class="fig-box" style="margin:0">
+        <img src="4_Quadrantes/Io_ripple.jpg" alt="Detalhamento da ondulação da corrente Io em regime permanente">
+        <div class="fig-caption"><strong>Figura 4.4b:</strong> Detalhamento da corrente de carga <span class="math"><i>I<sub>o</sub></i></span> em regime permanente (<span class="math">4,758 A</span> a <span class="math">4,949 A</span>; <span class="math">4,854 A</span> médios).</div>
       </div>
     </div>
 

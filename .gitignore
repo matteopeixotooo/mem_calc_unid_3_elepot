@@ -14,3 +14,11 @@ cola_*.html
 !Q5_com_1m/*.jpg
 !Q5_com_1m/*.jpeg
 !Q5_com_1m/*.png
+!malha_aberta/
+!malha_aberta/*.png
+!malha_aberta/*.jpg
+!malha_aberta/*.jpeg
+!4_Quadrantes/
+!4_Quadrantes/*.png
+!4_Quadrantes/*.jpg
+!4_Quadrantes/*.jpeg
