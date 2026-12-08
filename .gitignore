@@ -1,10 +1,11 @@
-# Ignore simulation binaries, PDFs, and loose root images
+# Ignore simulation binaries, PDFs, private study notes, and loose root images
 *.smv
 *.psimsch
 *.pdf
 *.png
 *.jpg
 *.jpeg
+cola_*.html
 
 # Keep only image folders used by the HTML memorials
 !Q4/
@@ -12,3 +13,4 @@
 !Q5_com_1m/
 !Q5_com_1m/*.jpg
 !Q5_com_1m/*.jpeg
+!Q5_com_1m/*.png
